@@ -1,0 +1,10 @@
+samples: 431  from 2026-12-05T18:13:38Z to 2026-12-05T19:25:31Z
+peak mem used MB:  3141
+min mem avail MB:  8819
+peak swap used MB: 0
+peak PSI full avg10: 0.14
+OOM kills:
+Hint: You are currently not seeing messages from other users and the system.
+      Users in groups 'adm', 'systemd-journal' can see all messages.
+      Pass -q to turn off this notice.
+  none

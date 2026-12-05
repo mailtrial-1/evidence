@@ -1,0 +1,4 @@
+SPEC.md exported 2026-12-01 from https://claude.ai/artifact/1hicCvTN1yUivzTzbspGUZ
+spec revision: 24
+bytes: 22031
+sha256: 11830d69bc526cfb8ab77e83a237f112ec9947acada8bb1a6db2454dffacf1a2

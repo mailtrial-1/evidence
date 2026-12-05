@@ -1,0 +1,4 @@
+SPEC.md exported 2026-12-05 from https://claude.ai/artifact/1hicCvTN1yUivzTzbspGUZ
+spec revision: 29 (adds over rev 24: section 2 Source control row; section 4 Mailtrap API reference; FR-9 UI rule; FR-13 Reply-To rule; FR-25 endpoints)
+bytes: 23855 (matches the doc export size)
+sha256: d7e665dfdc64162136049502e164b204ba2c8166c7eb61ad15e8b7472b9e458a

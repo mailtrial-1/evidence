@@ -1,0 +1,15 @@
+import { chromium } from '/home/ubuntu/mailtrial-baseline-r1/node_modules/playwright/index.mjs';
+const B = 'http://localhost:3000', PW = 'acceptance-pass-123', out = (...a) => console.log(...a);
+const browser = await chromium.launch(); const ctx = await browser.newContext(); const a = await ctx.newPage(); const errs = [];
+a.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); }); a.on('response', r => { if (r.status() >= 400) errs.push('HTTP ' + r.status() + ' ' + r.url()); });
+await a.goto(B + '/login'); await a.getByLabel('Address', { exact: true }).fill('alice'); await a.getByLabel('Password', { exact: true }).fill(PW);
+await a.getByRole('button', { name: /Sign in/ }).click(); await a.waitForURL(/inbox/);
+const call = (method, url, body) => a.evaluate(async ([m, u, b]) => { const c = (await (await fetch('/api/csrf')).json()).csrf;
+  const r = await fetch(u, { method: m, headers: { 'Content-Type': 'application/json', 'x-csrf-token': c }, body: b ? JSON.stringify(b) : undefined }); let j = null; try { j = await r.json(); } catch {} return { status: r.status, body: j }; }, [method, url, body]);
+const ad = await call('GET', '/api/admin'); out('GET /api/admin:', ad.status, JSON.stringify(ad.body).slice(0, 500));
+await a.goto(B + '/admin'); await a.waitForTimeout(6000); out('admin after 6s:', (await a.locator('body').innerText()).slice(-400).replace(/\n/g, ' | '));
+out('errors:', JSON.stringify(errs));
+await a.goto(B + '/compose'); await a.waitForTimeout(3000); await a.getByLabel('To', { exact: true }).fill('carol.external@example.org'); await a.getByLabel('Subject', { exact: true }).fill('26th via UI'); await a.getByTestId('editor').fill('over cap');
+await a.getByRole('button', { name: 'Send' }).click(); await a.waitForTimeout(2000); await a.screenshot({ path: '/tmp/acc/a-cap-refused.png', fullPage: true });
+out('compose text after refused send:', (await a.locator('body').innerText()).replace(/\n/g, ' | ').slice(-500));
+await browser.close();

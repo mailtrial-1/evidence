@@ -1,0 +1,64 @@
+timestamp=2026-12-05T05:53:38.709Z level=INFO run=4a742957 message="creating instance" directory=/home/ubuntu/mailtrial-baseline-r1
+timestamp=2026-12-05T05:53:38.711Z level=INFO run=4a742957 message=fromDirectory directory=/home/ubuntu/mailtrial-baseline-r1
+timestamp=2026-12-05T05:53:38.756Z level=INFO run=4a742957 message=bootstrapping directory=/home/ubuntu/mailtrial-baseline-r1
+timestamp=2026-12-05T05:53:38.763Z level=INFO run=4a742957 message=loading path=/home/ubuntu/.config/opencode/config.json
+timestamp=2026-12-05T05:53:38.764Z level=INFO run=4a742957 message=loading path=/home/ubuntu/.config/opencode/opencode.json
+timestamp=2026-12-05T05:53:38.764Z level=INFO run=4a742957 message=loading path=/home/ubuntu/.config/opencode/opencode.jsonc
+timestamp=2026-12-05T05:53:38.877Z level=INFO run=4a742957 message="all LSPs are disabled"
+timestamp=2026-12-05T05:53:38.878Z level=INFO run=4a742957 message="all formatters are disabled"
+timestamp=2026-12-05T05:53:38.878Z level=INFO run=4a742957 message=init
+timestamp=2026-12-05T05:54:25.743Z level=INFO run=02275dd1 message="creating instance" directory=/home/ubuntu/mailtrial-baseline-r1
+timestamp=2026-12-05T05:54:25.745Z level=INFO run=02275dd1 message=fromDirectory directory=/home/ubuntu/mailtrial-baseline-r1
+timestamp=2026-12-05T05:54:25.803Z level=INFO run=02275dd1 message=bootstrapping directory=/home/ubuntu/mailtrial-baseline-r1
+timestamp=2026-12-05T05:54:25.813Z level=INFO run=02275dd1 message=loading path=/home/ubuntu/.config/opencode/config.json
+timestamp=2026-12-05T05:54:25.814Z level=INFO run=02275dd1 message=loading path=/home/ubuntu/.config/opencode/opencode.json
+timestamp=2026-12-05T05:54:25.814Z level=INFO run=02275dd1 message=loading path=/home/ubuntu/.config/opencode/opencode.jsonc
+timestamp=2026-12-05T05:54:25.869Z level=INFO run=02275dd1 message="all LSPs are disabled"
+timestamp=2026-12-05T05:54:25.870Z level=INFO run=02275dd1 message="all formatters are disabled"
+timestamp=2026-12-05T05:54:25.870Z level=INFO run=02275dd1 message=init
+timestamp=2026-12-05T05:54:28.037Z level=INFO run=02275dd1 message=init count=1
+timestamp=2026-12-05T05:54:28.110Z level=INFO run=02275dd1 message="watcher backend" directory=/home/ubuntu/mailtrial-baseline-r1 platform=linux backend=inotify
+timestamp=2026-12-05T05:54:28.120Z level=INFO run=02275dd1 message="project copy refresh started" projectID=c98375f3561416c78049b17f70229aad4a233b8b
+timestamp=2026-12-05T05:54:28.665Z level=INFO run=02275dd1 message="project copy refresh done" projectID=c98375f3561416c78049b17f70229aad4a233b8b updated=[] removed=[]
+timestamp=2026-12-05T05:54:28.676Z level=INFO run=02275dd1 message="booting location services" directory=/home/ubuntu/mailtrial-baseline-r1 workspaceID=undefined
+timestamp=2026-12-05T05:56:17.722Z level=INFO run=02275dd1 message=created id=ses_dbb39ad45ffeNjgUihvaufeFr7 slug=jolly-river version=1.19.6 projectID=c98375f3561416c78049b17f70229aad4a233b8b directory=/home/ubuntu/mailtrial-baseline-r1 path="" workspaceID=undefined parentID=undefined title="New session - 2026-12-05T05:56:17.722Z" agent=build model.id=deepseek/deepseek-v4-pro-0813 model.providerID=openrouter metadata=undefined permission=undefined cost=0 tokens.input=0 tokens.output=0 tokens.reasoning=0 tokens.cache.read=0 tokens.cache.write=0 time.created=1796450177722 time.updated=1796450177722
+timestamp=2026-12-05T05:56:17.830Z level=INFO run=02275dd1 message=loop session.id=ses_dbb39ad45ffeNjgUihvaufeFr7 step=0
+timestamp=2026-12-05T05:56:17.906Z level=INFO run=02275dd1 message=stream providerID=openrouter modelID=deepseek/deepseek-v4.1-flash-1017 session.id=ses_dbb39ad45ffeNjgUihvaufeFr7 small=true agent=title mode=primary
+timestamp=2026-12-05T05:56:17.995Z level=INFO run=02275dd1 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=deepseek/deepseek-v4.1-flash-1017
+timestamp=2026-12-05T05:56:18.072Z level=INFO run=02275dd1 message=initialized
+timestamp=2026-12-05T05:56:18.152Z level=INFO run=02275dd1 message=tracking hash=a22e9b9b1022591a3b1cafcc70284379ded4b1ab cwd=/home/ubuntu/mailtrial-baseline-r1 git=/home/ubuntu/.local/share/opencode/snapshot/c98375f3561416c78049b17f70229aad4a233b8b/01bccbdcc61447e116a58a2be8b9f12828657756
+timestamp=2026-12-05T05:56:18.162Z level=INFO run=02275dd1 message="shell tool using shell" shell=/bin/bash
+timestamp=2026-12-05T05:56:18.243Z level=INFO run=02275dd1 message="watcher backend" directory=/home/ubuntu/mailtrial-baseline-r1 platform=linux backend=inotify
+timestamp=2026-12-05T05:56:18.249Z level=INFO run=02275dd1 message="project copy refresh started" projectID=c98375f3561416c78049b17f70229aad4a233b8b
+timestamp=2026-12-05T05:56:19.596Z level=INFO run=02275dd1 message="project copy refresh done" projectID=c98375f3561416c78049b17f70229aad4a233b8b updated=[] removed=[]
+timestamp=2026-12-05T05:56:19.606Z level=INFO run=02275dd1 message="booting location services" directory=/home/ubuntu/mailtrial-baseline-r1 workspaceID=undefined
+timestamp=2026-12-05T05:56:19.610Z level=INFO run=02275dd1 message=process session.id=ses_dbb39ad45ffeNjgUihvaufeFr7 messageID=msg_244c6532c001zVzh5EdwobNXlk
+timestamp=2026-12-05T05:56:19.612Z level=INFO run=02275dd1 message=stream providerID=openrouter modelID=deepseek/deepseek-v4-pro-0813 session.id=ses_dbb39ad45ffeNjgUihvaufeFr7 small=false agent=build mode=primary
+timestamp=2026-12-05T05:56:19.614Z level=INFO run=02275dd1 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=deepseek/deepseek-v4-pro-0813
+timestamp=2026-12-05T05:56:33.954Z level=INFO run=02275dd1 message=evaluated permission=read pattern="" action.permission=read action.pattern=* action.action=allow
+timestamp=2026-12-05T05:56:34.170Z level=INFO run=02275dd1 message=evaluated permission=read pattern=SPEC.md action.permission=read action.pattern=* action.action=allow
+timestamp=2026-12-05T05:56:34.190Z level=INFO run=02275dd1 message="touching file" file=/home/ubuntu/mailtrial-baseline-r1/SPEC.md
+timestamp=2026-12-05T05:56:34.216Z level=INFO run=02275dd1 message=evaluated permission=read pattern=log.md action.permission=read action.pattern=* action.action=allow
+timestamp=2026-12-05T05:56:34.280Z level=INFO run=02275dd1 message=tracking hash=a22e9b9b1022591a3b1cafcc70284379ded4b1ab cwd=/home/ubuntu/mailtrial-baseline-r1 git=/home/ubuntu/.local/share/opencode/snapshot/c98375f3561416c78049b17f70229aad4a233b8b/01bccbdcc61447e116a58a2be8b9f12828657756
+timestamp=2026-12-05T05:56:34.318Z level=INFO run=02275dd1 message=loop session.id=ses_dbb39ad45ffeNjgUihvaufeFr7 step=1
+timestamp=2026-12-05T05:56:34.340Z level=INFO run=02275dd1 message=tracking hash=a22e9b9b1022591a3b1cafcc70284379ded4b1ab cwd=/home/ubuntu/mailtrial-baseline-r1 git=/home/ubuntu/.local/share/opencode/snapshot/c98375f3561416c78049b17f70229aad4a233b8b/01bccbdcc61447e116a58a2be8b9f12828657756
+timestamp=2026-12-05T05:56:34.351Z level=INFO run=02275dd1 message=process session.id=ses_dbb39ad45ffeNjgUihvaufeFr7 messageID=msg_244c69391001eY0gYBNMy7jeE8
+timestamp=2026-12-05T05:56:34.352Z level=INFO run=02275dd1 message=stream providerID=openrouter modelID=deepseek/deepseek-v4-pro-0813 session.id=ses_dbb39ad45ffeNjgUihvaufeFr7 small=false agent=build mode=primary
+timestamp=2026-12-05T05:56:34.354Z level=INFO run=02275dd1 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=deepseek/deepseek-v4-pro-0813
+timestamp=2026-12-05T05:56:56.265Z level=INFO run=02275dd1 message=tracking hash=a22e9b9b1022591a3b1cafcc70284379ded4b1ab cwd=/home/ubuntu/mailtrial-baseline-r1 git=/home/ubuntu/.local/share/opencode/snapshot/c98375f3561416c78049b17f70229aad4a233b8b/01bccbdcc61447e116a58a2be8b9f12828657756
+timestamp=2026-12-05T05:56:56.291Z level=INFO run=02275dd1 message=loop session.id=ses_dbb39ad45ffeNjgUihvaufeFr7 step=2
+timestamp=2026-12-05T05:56:56.293Z level=INFO run=02275dd1 message="exiting loop" session.id=ses_dbb39ad45ffeNjgUihvaufeFr7
+timestamp=2026-12-05T05:57:10.868Z level=INFO run=d4fd8448 message="creating instance" directory=/home/ubuntu/mailtrial-baseline-r1
+timestamp=2026-12-05T05:57:10.870Z level=INFO run=d4fd8448 message=fromDirectory directory=/home/ubuntu/mailtrial-baseline-r1
+timestamp=2026-12-05T05:57:10.987Z level=INFO run=d4fd8448 message=bootstrapping directory=/home/ubuntu/mailtrial-baseline-r1
+timestamp=2026-12-05T05:57:11.018Z level=INFO run=d4fd8448 message=loading path=/home/ubuntu/.config/opencode/config.json
+timestamp=2026-12-05T05:57:11.018Z level=INFO run=d4fd8448 message=loading path=/home/ubuntu/.config/opencode/opencode.json
+timestamp=2026-12-05T05:57:11.019Z level=INFO run=d4fd8448 message=loading path=/home/ubuntu/.config/opencode/opencode.jsonc
+timestamp=2026-12-05T05:57:11.047Z level=INFO run=d4fd8448 message="all LSPs are disabled"
+timestamp=2026-12-05T05:57:11.048Z level=INFO run=d4fd8448 message="all formatters are disabled"
+timestamp=2026-12-05T05:57:11.048Z level=INFO run=d4fd8448 message=init
+timestamp=2026-12-05T05:57:12.847Z level=INFO run=d4fd8448 message=init count=1
+timestamp=2026-12-05T05:57:12.949Z level=INFO run=d4fd8448 message="watcher backend" directory=/home/ubuntu/mailtrial-baseline-r1 platform=linux backend=inotify
+timestamp=2026-12-05T05:57:12.959Z level=INFO run=d4fd8448 message="project copy refresh started" projectID=c98375f3561416c78049b17f70229aad4a233b8b
+timestamp=2026-12-05T05:57:13.473Z level=INFO run=d4fd8448 message="project copy refresh done" projectID=c98375f3561416c78049b17f70229aad4a233b8b updated=[] removed=[]
+timestamp=2026-12-05T05:57:13.481Z level=INFO run=d4fd8448 message="booting location services" directory=/home/ubuntu/mailtrial-baseline-r1 workspaceID=undefined
