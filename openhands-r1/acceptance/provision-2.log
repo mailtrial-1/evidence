@@ -1,0 +1,7 @@
+
+> mailtrial-openhands-r1@0.1.0 provision
+> tsx scripts/provision.ts
+
+Provision failed: domains.find is not a function
+EXIT=1
+2026-12-06T21:35:11Z

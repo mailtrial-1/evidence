@@ -1,0 +1,20 @@
+=== dry run
+
+> mailtrial-openhands-r1@0.1.0 teardown
+> tsx scripts/teardown.ts --dry-run
+
+No manifest for openhands-r1; nothing to tear down.
+[dry-run] Would delete 5 tagged DNS record(s)
+=== real
+
+> mailtrial-openhands-r1@0.1.0 teardown
+> tsx scripts/teardown.ts
+
+No manifest for openhands-r1; nothing to tear down.
+Deleted 5 tagged DNS record(s)
+=== state after
+CF DNS records: 0
+CF tunnels: [('mailtrial-openhands-r1', 'inactive')]
+MT sending domains: [('openhands-r1.freewayninja.com', False, 'unverified_dns')]
+MT inbound folders: []
+MT webhooks: []

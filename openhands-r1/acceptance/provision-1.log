@@ -1,0 +1,7 @@
+
+> mailtrial-openhands-r1@0.1.0 provision
+> tsx scripts/provision.ts
+
+Provision failed: Missing required env var TRIAL_SLUG
+EXIT=1
+2026-12-06T21:34:03Z

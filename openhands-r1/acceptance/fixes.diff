@@ -1,0 +1,26 @@
+diff --git a/src/lib/mail/mailtrap-transport.ts b/src/lib/mail/mailtrap-transport.ts
+index a17c4e6..8862d45 100644
+--- a/src/lib/mail/mailtrap-transport.ts
++++ b/src/lib/mail/mailtrap-transport.ts
+@@ -149,7 +149,7 @@ export class MailtrapTransport implements MailTransport {
+     const res = await this.accountFetch(
+       `/api/accounts/${this.accountId}/sending_domains`,
+     );
+-    return (await res.json()) as MailtrapDomain[];
++    const j = await res.json(); return (Array.isArray(j) ? j : j.data) as MailtrapDomain[];
+   }
+ 
+   async getDomain(id: string): Promise<MailtrapDomain> {
+diff --git a/src/lib/provision/cloudflare.ts b/src/lib/provision/cloudflare.ts
+index af4303c..f3a21eb 100644
+--- a/src/lib/provision/cloudflare.ts
++++ b/src/lib/provision/cloudflare.ts
+@@ -146,7 +146,7 @@ export async function upsertTunnelConfig(
+     method: "PUT",
+     body: JSON.stringify({
+       config: {
+-        ingress: [{ hostname, service }],
++        ingress: [{ hostname, service }, { service: "http_status:404" }],
+         originRequest: { httpHostHeader: hostname },
+       },
+     }),

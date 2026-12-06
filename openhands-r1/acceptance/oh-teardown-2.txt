@@ -1,0 +1,25 @@
+manifest: {'slug': 'openhands-r1', 'baseDomain': 'freewayninja.com', 'appHostname': 'app-openhands-r1.freewayninja.com', 'sendingDomain': 'openhands-r1.freewayninja.com', 'mailtrapSendingDomainId': 1361761, 'mailtrapInboundFolderId': 4757, 'cloudflareTunnelId': 'e48ac564-d039-41d1-b60e-3fe9090ac5e5', 'cloudflareZoneId': '0817f5efa16a581ea91b49a28c5db429', 'cloudflareDnsRecordIds': 6}
+=== dry run
+
+> mailtrial-openhands-r1@0.1.0 teardown
+> tsx scripts/teardown.ts --dry-run
+
+[dry-run] Would:
+  - delete 6 DNS record(s)
+  - delete tunnel e48ac564-d039-41d1-b60e-3fe9090ac5e5
+  - delete inbound folder 4757
+  - delete Mailtrap domain 1361761
+=== real
+
+> mailtrial-openhands-r1@0.1.0 teardown
+> tsx scripts/teardown.ts
+
+Tunnel: This tunnel has active connections. Please stop all cloudflared replicas, or wait a few minutes for connections to close, then try again.
+Teardown complete.
+=== state after
+CF DNS records: 0
+CF tunnels: [('mailtrial-openhands-r1', 'healthy')]
+MT sending domains: [('inbound-mailtrap.io', True, 'demo')]
+MT inbound folders: []
+MT webhooks: [(5859, 'https://app-openhands-r1.freewayninja.com/api/webhooks/mailtrap')]
+inboxes: 404 {"error":"Not Found"}

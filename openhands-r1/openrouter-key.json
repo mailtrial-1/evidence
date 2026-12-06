@@ -1,0 +1,10 @@
+{
+  "retrieved_at": "2026-12-06T20:54:16Z",
+  "name": "mailtrial-openhands-r1",
+  "limit": 50,
+  "limit_remaining": 45.413592143,
+  "usage": 4.586407857,
+  "byok_usage": 0,
+  "include_byok_in_limit": true,
+  "created_at": "2026-12-06T18:33:50.583Z"
+}

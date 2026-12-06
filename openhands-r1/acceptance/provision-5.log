@@ -1,0 +1,37 @@
+
+> mailtrial-openhands-r1@0.1.0 provision
+> tsx scripts/provision.ts
+
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+DNS status for openhands-r1.freewayninja.com: verified=false compliance=unverified_dns (5 records)
+Provision failed: Timed out waiting for openhands-r1.freewayninja.com DNS verification. Run `npm run provision:status` to inspect per-record status.
+EXIT=1
+2026-12-06T22:32:51Z

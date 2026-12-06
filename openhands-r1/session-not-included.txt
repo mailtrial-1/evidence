@@ -1,0 +1,1 @@
+No sanitized session export: Agent Canvas 1.48.0 offers none. The raw conversation state (~/.openhands, including the conversation events) is archived on the host only (openhands-raw.tar.gz) and is not pushed, because it holds the OpenRouter key and the Cloudflare/Mailtrap tokens the agent read.

@@ -1,0 +1,6 @@
+
+> mailtrial-openhands-r1@0.1.0 provision
+> tsx scripts/provision.ts
+
+Provision failed: An A, AAAA, or CNAME record with that host already exists. For more details, refer to <https://developers.cloudflare.com/dns/manage-dns-records/troubleshooting/records-with-same-name/>.
+exit=0

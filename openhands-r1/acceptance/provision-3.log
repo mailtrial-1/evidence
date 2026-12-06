@@ -1,0 +1,8 @@
+
+> mailtrial-openhands-r1@0.1.0 provision
+> tsx scripts/provision.ts
+
+Provision failed: Bad Configuration: Validation failed: The last ingress rule must match all URLs (i.e. it should not have a hostname or path filter)
+
+EXIT=1
+2026-12-06T21:36:40Z

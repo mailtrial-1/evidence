@@ -1,0 +1,27 @@
+const { chromium } = require('/home/ubuntu/mailtrial-openhands-r1/node_modules/playwright');
+const BASE='http://127.0.0.1:3000', PW='acceptance-password-1';
+const api=(p,path,o)=>p.evaluate(async([a,b])=>{const r=await fetch(a,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:undefined);let j=null;try{j=await r.json()}catch{};return{status:r.status,body:j}},[path,o||null]);
+(async()=>{
+  const b=await chromium.launch(); const A=await (await b.newContext({viewport:{width:1280,height:900}})).newPage();
+  await A.goto(BASE+'/login'); await A.getByLabel('Address').fill('alice'); await A.getByLabel('Password').fill(PW);
+  await A.locator('form button').click(); await A.waitForURL(/\/mail/); await A.waitForTimeout(1500);
+  const sent=(await api(A,'/api/messages?folder=sent')).body.items.find(m=>m.subject==='Q3 report');
+  console.log('alice sent copy attachments:', JSON.stringify(sent.attachments));
+  const subj='Re: Q3 report';
+  await A.locator('li',{hasText:subj}).first().getByLabel('Select message').check();
+  await A.locator('section').getByRole('button',{name:'Trash',exact:true}).click(); await A.waitForTimeout(1500);
+  console.log('inbox still shows it:', await A.locator('li',{hasText:subj}).count());
+  await A.locator('aside').getByRole('button',{name:'Trash',exact:true}).click(); await A.waitForTimeout(1500);
+  console.log('in Trash folder:', await A.locator('li',{hasText:subj}).count());
+  console.log('trash list buttons:', JSON.stringify(await A.locator('section button').allTextContents()));
+  await A.locator('li',{hasText:subj}).first().getByLabel('Select message').check(); await A.waitForTimeout(500);
+  console.log('bulk bar in trash:', JSON.stringify(await A.locator('section .bg-yellow-50 button').allTextContents()));
+  await A.locator('li',{hasText:subj}).first().click(); await A.waitForTimeout(1500);
+  console.log('thread buttons in trash:', JSON.stringify(await A.locator('section h2 ~ div button').allTextContents()));
+  console.log('any Restore/Move control:', await A.getByRole('button',{name:/restore|move|untrash|inbox/i}).allTextContents());
+  await A.screenshot({path:'/home/ubuntu/acc/shots/a-trash.png'});
+  const t=(await api(A,'/api/messages?folder=trash')).body.items.find(m=>m.subject===subj);
+  const r=await api(A,'/api/messages',{action:'restore',messageId:t.id});
+  console.log('API restore:', r.status, 'back in inbox:', !!(await api(A,'/api/messages?folder=inbox')).body.items.find(m=>m.subject===subj));
+  await b.close();
+})();
