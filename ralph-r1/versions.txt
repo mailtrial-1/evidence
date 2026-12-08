@@ -1,0 +1,5 @@
+ralph ralph 2.12.0
+opencode 1.19.6
+node v22.23.5
+Docker version 29.10.1, build c48360f
+Docker Compose version v5.8.1

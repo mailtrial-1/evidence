@@ -1,0 +1,8 @@
+
+> mailtrial@0.1.0 provision
+> tsx scripts/provision.ts
+
+Provisioning trial "ralph-r1x" on freewayninja.com ...
+
+Provision aborted [foreign_sending_domain]:
+Mailtrap account already has a sending domain "ralph-r1.freewayninja.com" (free plan allows one). Run `npm run teardown` for that trial first.

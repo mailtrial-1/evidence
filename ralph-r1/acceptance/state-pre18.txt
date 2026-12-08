@@ -1,0 +1,11 @@
+CF DNS records: 6
+   CNAME app-ralph-r1.freewayninja.com comment= mailtrial:ralph-r1
+   CNAME mt14.ralph-r1.freewayninja.com comment= mailtrial:ralph-r1
+   CNAME mt-link.ralph-r1.freewayninja.com comment= mailtrial:ralph-r1
+   CNAME rwmt1._domainkey.ralph-r1.freewayninja.com comment= mailtrial:ralph-r1
+   CNAME rwmt2._domainkey.ralph-r1.freewayninja.com comment= mailtrial:ralph-r1
+   TXT _dmarc.ralph-r1.freewayninja.com comment= mailtrial:ralph-r1
+CF tunnels: [('mailtrial-ralph-r1', 'healthy')]
+MT sending domains: [('ralph-r1.freewayninja.com', True, 'compliant'), ('inbound-mailtrap.io', True, 'demo')]
+MT inbound folders: [(4874, 'mailtrial-ralph-r1')]
+MT webhooks: [(5881, 'https://app-ralph-r1.freewayninja.com/api/webhooks/mailtrap')]

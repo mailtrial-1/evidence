@@ -1,0 +1,12 @@
+
+> mailtrial@0.1.0 teardown
+> tsx scripts/teardown.ts --dry-run
+
+DRY-RUN trial "ralph-r1" on freewayninja.com
+  [DRY-RUN] inbound-folder mailtrial-ralph-r1 (4874)
+  [DRY-RUN] dns-record app-ralph-r1.freewayninja.com (CNAME) (7942e4d8c13e71c0ea0618d9ae117259)
+  [DRY-RUN] tunnel mailtrial-ralph-r1 (6fd9b718-53cf-48e0-bde9-dbacc7b44198)
+  [DRY-RUN] sending-domain ralph-r1.freewayninja.com (1362738)
+  [DRY-RUN] dns-record _dmarc.ralph-r1.freewayninja.com (TXT) (c63040351cdb806dcbb2bd8b518e10f8)
+Would delete 5 resource(s).
+exit=0

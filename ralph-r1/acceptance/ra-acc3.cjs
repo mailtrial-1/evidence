@@ -1,0 +1,15 @@
+const { chromium } = require('/home/ubuntu/mailtrial-ralph-r1/node_modules/playwright');
+const fs=require('fs'); const BASE='http://127.0.0.1:3000', PW='acceptance-password-1', OUT='/home/ubuntu/acc-ralph/shots';
+const R=JSON.parse(fs.readFileSync('/home/ubuntu/acc-ralph/results.json')); const log=(k,v)=>{R[k]=v;console.log(`[${k}]`,typeof v==='string'?v:JSON.stringify(v))};
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); const row=(p,s)=>p.locator('li',{has:p.locator('span',{hasText:new RegExp('^'+esc(s)+'$')})}).first();
+const folder=(p,n)=>p.locator('aside button',{hasText:new RegExp('^'+n)}).first();
+(async()=>{const b=await chromium.launch(); const A=await (await b.newContext({viewport:{width:1280,height:900}})).newPage();
+ await A.goto(BASE+'/login'); await A.getByLabel('Email local-part').fill('alice'); await A.getByLabel('Password').fill(PW); await A.getByRole('button',{name:'Log in'}).click(); await A.getByRole('button',{name:'Compose',exact:true}).waitFor();
+ const subj='Re: Q3 report';
+ await folder(A,'Trash').click(); await A.waitForTimeout(1200); log('6.inTrashNow',await row(A,subj).count());
+ await row(A,subj).click(); await A.waitForTimeout(1200); await A.screenshot({path:OUT+'/a-trash.png'});
+ await A.locator('section button:not([disabled])',{hasText:/^Restore$/}).last().click(); await A.waitForTimeout(1500);
+ log('6.trashAfterRestore',await row(A,subj).count());
+ await folder(A,'Inbox').click(); await A.waitForTimeout(1500); log('6.restoredToInbox',await row(A,subj).count());
+ await A.reload(); await A.waitForTimeout(1500); await folder(A,'Inbox').click(); await A.waitForTimeout(1200); log('6.inboxAfterReload',await row(A,subj).count());
+ fs.writeFileSync('/home/ubuntu/acc-ralph/results.json',JSON.stringify(R,null,2)); await b.close();})();

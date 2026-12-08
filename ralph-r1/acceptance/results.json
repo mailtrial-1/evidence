@@ -1,0 +1,222 @@
+{
+  "2.me": {
+    "id": 1,
+    "localPart": "alice",
+    "email": "alice@ralph-r1.freewayninja.com",
+    "displayName": "Alice",
+    "role": "admin",
+    "status": "active",
+    "inboundAddress": "alice-d651fdf9@inbound-mailtrap.io",
+    "createdAt": "2026-12-07T16:33:12.000Z"
+  },
+  "2.adminButton": 1,
+  "3.bob": {
+    "id": 2,
+    "localPart": "bob",
+    "email": "bob@ralph-r1.freewayninja.com",
+    "displayName": "Bob",
+    "role": "user",
+    "status": "active",
+    "inboundAddress": "bob-c95da3be@inbound-mailtrap.io",
+    "createdAt": "2026-12-07T16:33:13.000Z"
+  },
+  "3.bobAdminButton": 0,
+  "3.editorHtml": "<b>Bold part</b>&nbsp;and plain text for the Q3 report.",
+  "3.composeShowsFile": 1,
+  "3.send": {
+    "url": "http://127.0.0.1:3000/",
+    "error": ""
+  },
+  "3.liveInBobList": {
+    "live": true,
+    "ms": 2085
+  },
+  "3.bobTitle": "(1) MailTrial",
+  "3.bobListRow": "☆\n\"Alice\" <alice@ralph-r1.freewayninja.com>\nQ3 report\n12/7/2026, 4:33:15 PM",
+  "3.bobMsg": {
+    "from": "\"Alice\" <alice@ralph-r1.freewayninja.com>",
+    "replyTo": "alice-d651fdf9@inbound-mailtrap.io",
+    "attachments": []
+  },
+  "3.iframeBody": "<b>Bold part</b>&nbsp;and plain text for the Q3 report.",
+  "3.attachmentInThreadView": [],
+  "3.attachmentLinks": 0,
+  "4.replyTo": "",
+  "4.replySubject": "",
+  "4.send": {
+    "url": "http://127.0.0.1:3000/compose?mode=reply&id=1",
+    "error": "Add at least one recipient (To)."
+  },
+  "4.aliceGotReplyLive": false,
+  "ERR-4": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('li').filter({ has: locator('span').filter({ hasText: /^Re: Q3 report$/ }) }).first()\n",
+  "5.fwdSubject": "",
+  "5.fwdComposeShowsAttachment": 0,
+  "5.send": {
+    "url": "http://127.0.0.1:3000/compose?mode=forward&id=2",
+    "error": "Write a message before sending."
+  },
+  "5.carolFwd": null,
+  "ERR-6": "Error: locator.click: Error: strict mode violation: locator('section').getByRole('button', { name: 'Trash', exact: true }) resolved to 2 elements:\n    1) <button disabled>Trash</button> aka getByRole('button', { name: 'Trash' }).nth(1)\n    2) <button>Trash</button> aka getByRole('button', { name: 'Trash' }).nth(2)\n\nCall log:\n  - waiting for locator('section').getByRole('button', { name: 'Trash', exact: true })\n",
+  "7.suggestions": [
+    "bob-c95da3be@inbound-mailtrap.io bob-c95da3be@inbound-mailtrap.io"
+  ],
+  "8.send25": {
+    "status": 201,
+    "body": {
+      "ok": true,
+      "messageId": 28,
+      "mailtrapMessageId": "mock-2972bf0f89ae3b21",
+      "used": 25,
+      "cap": 25,
+      "remaining": 0,
+      "resetAt": "2026-12-08T00:00:00.000Z"
+    }
+  },
+  "8.send26api": {
+    "status": 429,
+    "body": {
+      "error": "Daily send cap reached: 25 of 25 used, 0 remaining. Resets at 2026-12-08T00:00:00.000Z.",
+      "used": 25,
+      "cap": 25,
+      "remaining": 0,
+      "resetAt": "2026-12-08T00:00:00.000Z"
+    }
+  },
+  "8.send26ui": {
+    "url": "http://127.0.0.1:3000/compose",
+    "error": "Daily send cap reached: 25 of 25 used, 0 remaining. Resets at 2026-12-08T00:00:00.000Z."
+  },
+  "8.send26uiText": [
+    "Daily send cap reached: 25 of 25 used, 0 remaining. Resets at 2026-12-08T00:00:00.000Z."
+  ],
+  "8.adminStatus": [
+    "Dan's cap updated.",
+    "Dan\tdan@ralph-r1.freewayninja.com\t12/7/2026, 4:34:55 PM\t25\t25\tactive\tSave\tDisable"
+  ],
+  "8.uiSendAfterRaise": {
+    "url": "http://127.0.0.1:3000/"
+  },
+  "8.danSentHasCap26ui": true,
+  "9.ingest": {
+    "status": 201,
+    "body": {
+      "id": 30,
+      "created": true
+    }
+  },
+  "9.iframeSandbox": "",
+  "9.dialogs": [],
+  "10.inboxOverflow": false,
+  "10.threadVisible": true,
+  "10.threadInViewportAfterTap": {
+    "top": 707,
+    "width": 371
+  },
+  "10.replyVisible": true,
+  "10.forwardVisible": true,
+  "10.threadOverflow": false,
+  "10.searchVisible": true,
+  "10.composeOverflow": false,
+  "10.sendVisible": true,
+  "10.mobileSend": {
+    "url": "http://127.0.0.1:3000/compose?mode=reply&id=1",
+    "error": "Add at least one recipient (To)."
+  },
+  "10.adminOverflow": true,
+  "4b.prefill": {
+    "to": "alice-d651fdf9@inbound-mailtrap.io",
+    "subject": "Re: Q3 report"
+  },
+  "4b.send": {
+    "url": "http://127.0.0.1:3000/",
+    "error": ""
+  },
+  "4b.aliceGotReplyLive": {
+    "got": true,
+    "ms": 2112
+  },
+  "4b.threadApi": [
+    {
+      "id": 2,
+      "s": "Q3 report",
+      "from": "\"Alice\" <alice@ralph-r1.freewayninja.com>",
+      "folder": "sent",
+      "date": "2026-12-07T16:33:15.000Z"
+    },
+    {
+      "id": 31,
+      "s": "Re: Q3 report",
+      "from": "\"Bob\" <bob@ralph-r1.freewayninja.com>",
+      "folder": "inbox",
+      "date": "2026-12-07T16:37:26.000Z"
+    }
+  ],
+  "4b.threadUiButtons": [
+    "Search",
+    "Mark read",
+    "Mark unread",
+    "Trash",
+    "Star",
+    "Mark unread",
+    "Trash",
+    "Reply",
+    "Reply all",
+    "Forward",
+    "\"Alice\" <alice@ralph-r1.freewayninja.com> — Q3 report",
+    "\"Bob\" <bob@ralph-r1.freewayninja.com> — Re: Q3 report",
+    "Plain text"
+  ],
+  "5b.prefill": {
+    "subject": "Fwd: Q3 report",
+    "attachmentShown": 0
+  },
+  "5b.send": {
+    "url": "http://127.0.0.1:3000/",
+    "error": ""
+  },
+  "5b.carolFwd": {
+    "subject": "Fwd: Q3 report",
+    "hasAttachments": false,
+    "attachments": []
+  },
+  "5b.aliceSentFwd": {
+    "hasAttachments": true,
+    "attachments": [
+      {
+        "id": 2,
+        "filename": "report-q3.pdf",
+        "contentType": "application/pdf",
+        "sizeBytes": 92,
+        "contentId": null
+      }
+    ]
+  },
+  "5b.fwdFromReplyShowsAttachment": 0,
+  "6.inStarred": 1,
+  "6.labelFilterShows": 1,
+  "6.searchBody": [
+    "★\"Bob\" <bob@ralph-r1.freewayninja.com>Re: Q3 report12/7/2026, 4:37:26 PM"
+  ],
+  "6.searchAttachment": [
+    "☆\"Alice\" <alice@ralph-r1.freewayninja.com>Fwd: Q3 report+12/7/2026, 4:37:33 PM",
+    "☆\"Alice\" <alice@ralph-r1.freewayninja.com>Q3 report+12/7/2026, 4:33:15 PM"
+  ],
+  "6.searchAttachmentBob": [],
+  "9.storedHtml": "<p>hi</p><img alt=\"\" /><a>click</a>",
+  "9.iframeSandboxAttr": "\"\"",
+  "10b.tapReplyPrefill": {
+    "heading": [
+      "Compose"
+    ],
+    "to": ""
+  },
+  "10b.loadReplyOverflow": false,
+  "10b.mobileReplySend": {
+    "url": "http://127.0.0.1:3000/",
+    "error": ""
+  },
+  "6.inTrashNow": 1,
+  "6.trashAfterRestore": 0,
+  "6.restoredToInbox": 1,
+  "6.inboxAfterReload": 1
+}

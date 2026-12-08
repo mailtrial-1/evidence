@@ -1,0 +1,14 @@
+start 2026-12-08T01:10:41Z
+
+> mailtrial@0.1.0 provision
+> tsx scripts/provision.ts
+
+Provisioning trial "ralph-r1" on freewayninja.com ...
+  Provisioned: tunnel-cname, inbound-folder, webhook (3 change(s)).
+
+Provision complete.
+  Sending domain : ralph-r1.freewayninja.com (not yet verified, not compliant)
+  App URL        : app-ralph-r1.freewayninja.com
+  Changes        : resources created
+exit=0
+end 2026-12-08T01:40:59Z

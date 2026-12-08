@@ -1,0 +1,9 @@
+start 2026-12-08T01:06:40Z
+
+> mailtrial@0.1.0 provision
+> tsx scripts/provision.ts
+
+Provisioning trial "ralph-r1" on freewayninja.com ...
+HTTP 400 from https://api.cloudflare.com/client/v4/zones/0817f5efa16a581ea91b49a28c5db429/dns_records
+exit=1
+end 2026-12-08T01:06:42Z

@@ -1,0 +1,9 @@
+start 2026-12-08T01:09:15Z
+
+> mailtrial@0.1.0 provision
+> tsx scripts/provision.ts
+
+Provisioning trial "ralph-r1" on freewayninja.com ...
+Cloudflare tunnel creation returned no token
+exit=1
+end 2026-12-08T01:09:20Z

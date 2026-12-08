@@ -1,0 +1,68 @@
+diff --git a/src/lib/provision/cloudflare.ts b/src/lib/provision/cloudflare.ts
+index 8aa7ee7..6e0f11c 100644
+--- a/src/lib/provision/cloudflare.ts
++++ b/src/lib/provision/cloudflare.ts
+@@ -17,6 +17,7 @@ interface TunnelResponse {
+     id: string;
+     name: string;
+     tunnel_token?: string;
++    token?: string;
+   };
+ }
+ 
+@@ -130,10 +131,10 @@ export class CloudflareClient {
+     if (!res.result?.id) {
+       throw new Error("Cloudflare tunnel creation returned no id");
+     }
+-    if (!res.result.tunnel_token) {
++    if (!(res.result.tunnel_token ?? res.result.token)) {
+       throw new Error("Cloudflare tunnel creation returned no token");
+     }
+-    return { tunnelId: res.result.id, tunnelToken: res.result.tunnel_token };
++    return { tunnelId: res.result.id, tunnelToken: (res.result.tunnel_token ?? res.result.token) as string };
+   }
+ 
+   /**
+@@ -142,10 +143,10 @@ export class CloudflareClient {
+    * endpoint only returns the token once.
+    */
+   async getTunnelToken(tunnelId: string): Promise<string> {
+-    const res = await this.request<{ result: { token?: string; tunnel_token?: string } }>(
++    const res = await this.request<{ result: string | { token?: string; tunnel_token?: string } }>(
+       `/accounts/${this.accountId}/cfd_tunnel/${tunnelId}/token`,
+     );
+-    const token = res.result?.token ?? res.result?.tunnel_token;
++    const token = typeof res.result === "string" ? res.result : (res.result?.token ?? res.result?.tunnel_token);
+     if (!token) throw new Error(`Cloudflare tunnel ${tunnelId} returned no token`);
+     return token;
+   }
+diff --git a/src/lib/provision/mailtrap.ts b/src/lib/provision/mailtrap.ts
+index 6320110..d5b735b 100644
+--- a/src/lib/provision/mailtrap.ts
++++ b/src/lib/provision/mailtrap.ts
+@@ -15,6 +15,7 @@ interface SendingDomainResponse {
+     id: string;
+     type: string;
+     host: string;
++    domain?: string;
+     value: string;
+   }>;
+   dns_verified: boolean;
+@@ -84,7 +85,7 @@ export class MailtrapClient {
+       dnsRecords: d.dns_records.map((r) => ({
+         id: r.id,
+         type: r.type,
+-        host: r.host,
++        host: r.domain ?? r.host,
+         value: r.value,
+       })),
+       dnsVerified: d.dns_verified,
+@@ -153,7 +154,7 @@ export class MailtrapClient {
+     return domain.dns_records.map((r) => ({
+       id: r.id,
+       type: r.type,
+-      host: r.host,
++      host: r.domain ?? r.host,
+       value: r.value,
+     }));
+   }

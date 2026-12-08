@@ -1,0 +1,11 @@
+start 2026-12-08T01:41:13Z
+
+> mailtrial@0.1.0 provision
+> tsx scripts/provision.ts
+
+Provisioning trial "ralph-r1" on freewayninja.com ...
+
+Provision aborted [foreign_sending_domain]:
+Mailtrap account already has a sending domain "inbound-mailtrap.io" (free plan allows one). Run `npm run teardown` for that trial first.
+exit=1
+end 2026-12-08T01:41:14Z
