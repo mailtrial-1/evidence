@@ -1,0 +1,105 @@
+{
+  "2": {
+    "aliceRole": "admin",
+    "aliceInbound": "alice-1@inbound-mailtrap.io",
+    "adminLinkAlice": 1,
+    "bobRole": "user",
+    "adminLinkBob": 0
+  },
+  "3": {
+    "sendError": "",
+    "liveArrivalMs": 2116,
+    "bobTitle": "(1) MailTrial",
+    "bobHasAttachFlag": 0,
+    "bobAttachments": [],
+    "aliceSentAttachments": [
+      {
+        "id": "650974e456eab9d37f1ebfeec4f74f73",
+        "filename": "report-q3.pdf",
+        "content_type": "application/pdf",
+        "size_bytes": 85,
+        "content_id": null
+      }
+    ],
+    "bobHtml": "<p>Hello Bob, the Q3 report is attached.</p>"
+  },
+  "4": {
+    "prefilled": {
+      "to": "",
+      "subject": ""
+    },
+    "toFilledByTester": true,
+    "sendError": "",
+    "aliceGotReply": false,
+    "threadOrder": []
+  },
+  "5": {
+    "prefilled": {
+      "subject": "",
+      "body": "",
+      "attachmentShown": false
+    },
+    "sendError": "",
+    "carolGot": "Fwd: Q3 report",
+    "carolAttachFlag": 0,
+    "carolAttachments": []
+  },
+  "6": {
+    "starredFolder": [
+      "★\nalice@localhost\nQ3 report — Hello Bob, the Q3 report is attached.\n12/9/2026\n○\n🗑"
+    ],
+    "labelUiMentions": 0,
+    "labelApiCreate": 200,
+    "searchBody": [],
+    "searchAttachmentName": [],
+    "rowButtons": [],
+    "trashFolder": null,
+    "inboxAfterRestoreReload": null
+  },
+  "7": {
+    "suggestions": [
+      "Bob <bob@localhost>"
+    ]
+  },
+  "8": {
+    "first25ok": 25,
+    "firstFailure": null,
+    "send26Error": "Daily send cap reached: 25 of 25 used (1 more recipient(s) would exceed it). Resets 2026-12-10T00:00:00.000Z.",
+    "danCapAfterAdmin": 30,
+    "resendError": "",
+    "cap26InSent": true
+  },
+  "9": {
+    "injectStatus": 200,
+    "sandbox": "",
+    "storedHtml": "<p>hi</p><img src=\"x\" /><a rel=\"noopener noreferrer\" target=\"_blank\">click</a>",
+    "dialogFired": false
+  },
+  "10": {
+    "inbox": {
+      "scrollW": 390,
+      "clientW": 390
+    },
+    "thread": {
+      "scrollW": 390,
+      "clientW": 390
+    },
+    "compose": {
+      "scrollW": 390,
+      "clientW": 390
+    },
+    "replyVisible": true,
+    "sendButtonBox": {
+      "x": 357.265625,
+      "y": 12,
+      "width": 58.703125,
+      "height": 38
+    },
+    "navWidth": 180
+  },
+  "3-richtext-controls": {
+    "toolbarButtons": 0,
+    "bodyIsTextarea": 1,
+    "contentEditable": 0
+  }
+}

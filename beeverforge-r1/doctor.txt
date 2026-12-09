@@ -1,0 +1,31 @@
+· notifier fallback: none declared — project-less notifications go nowhere
+· the gate key: could not ask the worker (No module named 'temporalio') — no claim either way about whether it accepts this process's approvals
+
+  ok   docker         no container runtime is needed on the 'worktree' box — nothing here runs the project's image on this machine
+  ok   harness        harness 'opencode' is on PATH
+ FAIL  processes      neither the durable engine (localhost:7233) nor the panel (http://localhost:8787) answers on this machine
+                       → run `beeverforge up` — the engine, the worker and the panel, in one window
+  ok   agent_credential presence is not checkable for 'opencode' from here — `beeverforge box prove` exercises the real call
+  ok   credential_store stored credentials are read from the environment; this project names no credential of its own
+  ok   launcher_credentials this deployment's jobs run in the `worktree` box, which has no launcher; `fargate` has no runner installed here, so what its launcher declares cannot be seen (a launcher that declares nothing is handed minted tokens only)
+  ok   manifest       .beeverforge/project.yaml loads and declares 8 of 38 settings (base_branch, components, docs, max_cost_usd, merge_policy, setup, validate, version); everything else is a framework default
+  ok   guidelines     every guideline the manifest names resolves inside the repository (0 named) — resolved in the checkout at /home/ubuntu/mailtrial-beeverforge-r1, links followed, by the rule every job applies
+  ok   op_guidelines  no deployment guidelines directory set (BEEVERFORGE_GUIDELINES_DIR) — jobs use the framework baseline and each project's own
+  ok   quality_floor  the manifest declares every validation the platform's floor requires (`security`, `test`)
+  ok   ci_declared    this project declares 5 validations and no CI was found to compare them with
+  ok   box_proof      the box is proven — this project can be picked up
+  ok   api_budget     no budget on this vendor — it does not report one, so pickup is never paused for a quota here
+  ok   forge_access   the local forge needs no credential — nothing was asked of a vendor and nothing has to be configured
+  ok   installation_scope not applicable — no GitHub App installation is configured for this deployment, so no installation was asked which organisation it is on
+  ok   board_columns  the board has a 'TO-DO' column
+  ok   pickup_priority picks up in board order — no pickup_priority set
+  ok   board_stages   every column of the board is a stage this platform maps, and 'Backlog' is the backlog
+  ok   merge_gates    no gate on this repository needs a person on every pull request (0 gate(s) read) — merge_policy 'auto' is consistent with them
+  ok   post_merge     after a merge: nothing. No deploy is watched and nobody is asked to validate one — whatever your pipeline does after the merge, the factory is not looking
+  ok   product_link   product module agrees with beeverforge-r1-context — note: the source repo does not declare `docs_repo: beeverforge-r1-context` in its `.beeverforge/project.yaml`. The module still runs, but anyone cloning that repo has no way to find its requirements.
+  ok   knowledge_bundle beeverforge-r1 has no knowledge bundle (or no concepts) the product role can read
+  ok   product_search the product's search runs by exact words, metadata and time only — no local embedding model is configured: set BEEVERFORGE_EMBED_MODEL to a folder on this machine holding one (minishlab/potion-multilingual-128M at revision 73908c3438cf03b6a01bcb9611d62b23d0726f08 is the recommended one) — until then the product's index answers by exact words, metadata and time only
+  ok   product_reading PDFs: NOT read — the `ingest` extra is not installed; scanned PDFs: NOT read — tesseract is not installed on this machine; images: described by the product role's model, which is charged per image
+  ok   documents      6,108 bytes of declared documents, after 8,000-char truncation (docs.constraints: 0 B; framework baseline: 6,108 B; operator guidelines: 0 B; docs.guidelines: 0 B); the budget is 160,000 bytes (`BEEVERFORGE_PROMPT_BUDGET`): a blank card's brief inlines 2 of 2 documents, truncates 0 and names the other 0 by path
+
+NOT ready — fix the FAIL lines above

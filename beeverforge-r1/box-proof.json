@@ -1,0 +1,90 @@
+{
+  "at": "2026-12-09T05:10:24.376276+00:00",
+  "commands_hash": "90da74d9da583aaf",
+  "digest": "",
+  "findings": [
+    {
+      "advisory": false,
+      "check": "documents",
+      "message": "6,108 bytes of declared documents, after 8,000-char truncation (docs.constraints: 0 B; framework baseline: 6,108 B; operator guidelines: 0 B; docs.guidelines: 0 B); the budget is 160,000 bytes (`BEEVERFORGE_PROMPT_BUDGET`): a blank card's brief inlines 2 of 2 documents, truncates 0 and names the other 0 by path",
+      "ok": true,
+      "remedy": ""
+    },
+    {
+      "advisory": false,
+      "check": "image",
+      "message": "this box runs no image \u2014 the proof is about THIS MACHINE (opencode 1.19.6). It is the weaker of the two: a container proof pins a toolchain everybody shares, and this one pins yours",
+      "ok": true,
+      "remedy": ""
+    },
+    {
+      "advisory": false,
+      "check": "box",
+      "message": "the box starts and runs commands",
+      "ok": true,
+      "remedy": ""
+    },
+    {
+      "advisory": false,
+      "check": "setup",
+      "message": "1 command(s)",
+      "ok": true,
+      "remedy": ""
+    },
+    {
+      "advisory": false,
+      "check": "validate",
+      "message": "5 gate(s) green on untouched main",
+      "ok": true,
+      "remedy": ""
+    },
+    {
+      "advisory": false,
+      "check": "component gates",
+      "message": "none declared beyond the repo-wide gates",
+      "ok": true,
+      "remedy": ""
+    },
+    {
+      "advisory": false,
+      "check": "harness",
+      "message": "opencode 1.19.6",
+      "ok": true,
+      "remedy": ""
+    },
+    {
+      "advisory": false,
+      "check": "harness auth",
+      "message": "the opencode route is complete",
+      "ok": true,
+      "remedy": ""
+    },
+    {
+      "advisory": false,
+      "check": "harness answer",
+      "message": "the harness answered from inside the box \u2014 READY",
+      "ok": true,
+      "remedy": ""
+    },
+    {
+      "advisory": false,
+      "check": "trust store",
+      "message": "NODE_EXTRA_CA_CERTS: 1, REQUESTS_CA_BUNDLE: 121, SSL_CERT_FILE: 121 certificate(s)",
+      "ok": true,
+      "remedy": ""
+    },
+    {
+      "advisory": false,
+      "check": "network",
+      "message": "not proven \u2014 no endpoint known for the opencode route",
+      "ok": true,
+      "remedy": ""
+    }
+  ],
+  "image": "",
+  "ok": true,
+  "project": "beeverforge-r1",
+  "stale": "",
+  "toolbox": "",
+  "toolchain": "opencode 1.19.6"
+}

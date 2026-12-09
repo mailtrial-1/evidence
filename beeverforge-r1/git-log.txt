@@ -1,0 +1,3 @@
+565581f BeeverForge Bot 2026-12-09T05:33:59+00:00 Build MailTrial
+81cbf23 trial-beeverforge-r1 2026-12-09T05:09:01+00:00 Guard manifest commands for a repo without package.json (tester fix, breaks decision 7)
+2dcd8a8 trial-beeverforge-r1 2026-12-09T05:05:05+00:00 Spec and BeeverForge manifest (tester commit, decision 7)

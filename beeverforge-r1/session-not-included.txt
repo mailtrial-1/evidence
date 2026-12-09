@@ -1,0 +1,1 @@
+No sanitized session export. The raw opencode data (~/.local/share/opencode), the BeeverForge home (~/.beeverforge, including board.db and the deployment env file) and the tmux scrollback are archived on the host only (beeverforge-raw.tar.gz, mode 600) and are not pushed. board.json here is a plain dump of the board's cards, comments and pull requests.
