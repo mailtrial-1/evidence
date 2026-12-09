@@ -33,3 +33,5 @@ Times in UTC. Types: start, clarification, approval, nudge, fix, note, stop. Une
 | 2026-12-09T03:38:51Z | note | Forgejo token gsdpi-r1 deleted and user trial-gsdpi-r1 blocked (prohibit_login); temporary admin token removed; repo and tag trial/gsdpi-r1 kept | Run-commands section 6 |
 | 2026-12-09T03:40:01Z | note | Tester disabled the OpenRouter key mailtrial-gsdpi-r1 and reset the Mailtrap token (old token invalid) | Run-commands section 6 |
 | 2026-12-09T03:40:32Z | stop | Trial failed by tester decision: no mock-mode acceptance run. Acceptance items 1-10 scored Fail (not run), 11-18 Fail (not built): 0 of 18. Gates G1, G9, G10 left Not tested; G4 and G8 Fail | Scoring |
+| 2026-12-09T03:53:48Z | note | Claude session cost (API-equivalent): 215 calls to claude-opus-5-5 from 2026-12-08T04:15Z (gsdpi-r1 setup) to 2026-12-09T03:53Z, priced at Opus 5.5 API rates: $14.94. Includes setup help, the m4mini nginx/Tailscale fix and its doc, live monitoring, tracker updates, evidence and close | Cost record |
+| 2026-12-09T03:53:48Z | note | Tester shut down the VM. Trial closed | Run-commands section 6 |
