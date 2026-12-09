@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T06",
+  "unitId": "M001/S03/T06",
+  "timestamp": 1796744586126,
+  "passed": true,
+  "discoverySource": "task-plan",
+  "checks": [
+    {
+      "command": "npx tsc --noEmit",
+      "exitCode": 0,
+      "durationMs": 2803,
+      "verdict": "pass"
+    }
+  ]
+}

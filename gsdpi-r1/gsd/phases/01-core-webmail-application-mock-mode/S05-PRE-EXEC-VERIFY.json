@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "milestoneId": "M001",
+  "sliceId": "S05",
+  "timestamp": 1796773236521,
+  "status": "pass",
+  "durationMs": 4,
+  "checks": []
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T01",
+  "unitId": "M001/S02/T01",
+  "timestamp": 1796715370496,
+  "passed": true,
+  "discoverySource": "task-plan",
+  "checks": [
+    {
+      "command": "npx tsc --noEmit && npx vitest run src/lib/sanitize.test.ts",
+      "exitCode": 0,
+      "durationMs": 4202,
+      "verdict": "pass"
+    }
+  ],
+  "auditWarnings": [
+    {
+      "name": "@prisma/config",
+      "severity": "high",
+      "title": "@prisma/config",
+      "url": "",
+      "fixAvailable": false
+    },
+    {
+      "name": "@vitest/mocker",
+      "severity": "moderate",
+      "title": "Vitest: Path Traversal / Arbitrary File Read via @vitest/mocker Redirect Mock",
+      "url": "https://github.com/advisories/GHSA-82fw-gwwq-j7x9",
+      "fixAvailable": false
+    },
+    {
+      "name": "deepmerge-ts",
+      "severity": "high",
+      "title": "DeepmergeTS has stack exhaustion when merging recursive object graphs",
+      "url": "https://github.com/advisories/GHSA-ggr8-5vv4-36mx",
+      "fixAvailable": false
+    },
+    {
+      "name": "effect",
+      "severity": "high",
+      "title": "Effect: ReDoS in Schema.TemplateLiteral compiled regex",
+      "url": "https://github.com/advisories/GHSA-7589-6fvf-x4pw",
+      "fixAvailable": false
+    },
+    {
+      "name": "prisma",
+      "severity": "high",
+      "title": "prisma",
+      "url": "",
+      "fixAvailable": false
+    },
+    {
+      "name": "tinypool",
+      "severity": "critical",
+      "title": "Tinypool: Prototype Pollution gadget in worker options leads to Remote Code Execution",
+      "url": "https://github.com/advisories/GHSA-5gmw-xhrv-c9v3",
+      "fixAvailable": false
+    },
+    {
+      "name": "vitest",
+      "severity": "critical",
+      "title": "Vitest: Path Traversal / Arbitrary File Read via @vitest/mocker Redirect Mock",
+      "url": "https://github.com/advisories/GHSA-82fw-gwwq-j7x9",
+      "fixAvailable": false
+    }
+  ]
+}

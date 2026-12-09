@@ -1,0 +1,5 @@
+gsd 1.23.0
+node v22.23.5
+npm 10.9.9
+├── @opengsd/gsd-pi@1.23.0
+6.8.0-147-generic

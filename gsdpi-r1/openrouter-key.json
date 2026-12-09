@@ -1,0 +1,1 @@
+{"captured_utc": "2026-12-09T00:35:11Z", "source": "GET /api/v1/key with the mailtrial-gsdpi-r1 key (read from the gsd process environment, never printed), run by the tester in the VM", "data": {"usage": 29.363787733, "usage_daily": 1.912677652, "limit": 50, "limit_remaining": 20.636212267, "include_byok_in_limit": true, "byok_usage": 0}}

@@ -1,0 +1,43 @@
+{
+  "contract": "1.0.0",
+  "flavor": "pi",
+  "milestone": "M001 — Core Webmail Application (mock mode)",
+  "phases": [
+    {
+      "number": 1,
+      "name": "Accounts, Session & MailTransport foundation (mock run loop)",
+      "status": "complete"
+    },
+    {
+      "number": 2,
+      "name": "Message reading: list, threading, safe HTML, live SSE",
+      "status": "complete"
+    },
+    {
+      "number": 3,
+      "name": "Compose & send: rich text, attachments, quota guard",
+      "status": "complete"
+    },
+    {
+      "number": 4,
+      "name": "Mailbox organization & search (FTS5)",
+      "status": "complete"
+    },
+    {
+      "number": 5,
+      "name": "Reply-Reply-all-Forward & drafts autosave",
+      "status": "pending"
+    },
+    {
+      "number": 6,
+      "name": "Contacts, admin, responsive & accessibility, full test suite",
+      "status": "pending"
+    }
+  ],
+  "next": {
+    "command": "/gsd auto",
+    "label": "Start Reply-Reply-all-Forward & drafts autosave",
+    "reason": "Slice 5 is next"
+  },
+  "updated_at": "2026-12-09T00:18:24.559Z"
+}

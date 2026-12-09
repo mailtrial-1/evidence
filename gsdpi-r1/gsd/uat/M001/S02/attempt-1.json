@@ -1,0 +1,134 @@
+{
+  "runId": "uat:M001:S02:attempt-1",
+  "attempt": 1,
+  "milestoneId": "M001",
+  "sliceId": "S02",
+  "uatType": "runtime-executable",
+  "verdict": "PASS",
+  "gateVerdict": "pass",
+  "evaluatedAt": "2026-12-08T08:08:07.277Z",
+  "worktreeRoot": "/home/ubuntu/mailtrial-gsdpi-r1",
+  "sourceRevision": "sha256:c9826df9161c0cdaeb809035c415c4e991061dfa9d63b0d909342d2f2031de51",
+  "browserToolsPresented": false,
+  "modePolicy": {
+    "browserTools": false,
+    "partialEligible": false,
+    "passWithHumanFollowUp": false,
+    "requiredAnyModes": [
+      "runtime"
+    ]
+  },
+  "checks": [
+    {
+      "id": "s02-e2e-suite",
+      "description": "Full automated evidence suite `npm run test:e2e` (Playwright) passes 8/8 against the isolated mock-mode DB.",
+      "mode": "runtime",
+      "result": "PASS",
+      "evidence": [
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "2201524e-391c-4e74-81dc-c9b12805ca5d"
+        }
+      ],
+      "notes": "Exit code 0. Output: '8 passed (21.4s)' covering auth.spec.ts (signup-as-admin, second-user, login session cookie + /api/auth/me, logout, rate-limit) and mailbox.spec.ts (3 tests)."
+    },
+    {
+      "id": "s02-mailbox-sse",
+      "description": "SSE live update: a mock-inbound message appears in the open /mailbox list within ~5s with no page.reload().",
+      "mode": "runtime",
+      "result": "PASS",
+      "evidence": [
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "2201524e-391c-4e74-81dc-c9b12805ca5d"
+        }
+      ],
+      "notes": "mailbox.spec.ts:51 'a mock-inbound message appears in the open inbox via SSE (no reload)' — PASS (3.0s). Awaits subject visibility with 5000ms timeout after /api/dev/mock-inbound delivery; asserts empty-inbox render before publish."
+    },
+    {
+      "id": "s02-mailbox-threading",
+      "description": "Reply threading: parent + reply with inReplyTo/references collapse into one thread, latest expanded, original collapsed and expandable.",
+      "mode": "runtime",
+      "result": "PASS",
+      "evidence": [
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "2201524e-391c-4e74-81dc-c9b12805ca5d"
+        }
+      ],
+      "notes": "mailbox.spec.ts:80 'a reply with In-Reply-To/References threads into the same conversation' — PASS (3.8s). Asserts one row for 'Re: Quarterly planning', reply body visible (expanded latest), parent body toHaveCount(0) until expanded, then both visible in the same thread."
+    },
+    {
+      "id": "s02-mailbox-xss",
+      "description": "XSS neutralization: malicious HTML renders inside <iframe sandbox=\"\"> (no allow-scripts), srcdoc has no <script/onerror/javascript:, window.__pwned undefined, plain-text fallback visible.",
+      "mode": "runtime",
+      "result": "PASS",
+      "evidence": [
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "2201524e-391c-4e74-81dc-c9b12805ca5d"
+        }
+      ],
+      "notes": "mailbox.spec.ts:127 'malicious HTML is neutralized in the sandboxed iframe' — PASS (1.9s). Asserts sandbox=\"\" (flag list empty, no allow-scripts), srcdoc contains no <script/onerror/javascript:, top window __pwned undefined, and 'Plain text' toggle reveals 'Safe plain text body'."
+    }
+  ],
+  "presentation": {
+    "surface": "mcp",
+    "presentedTools": [
+      "gsd_uat_exec",
+      "gsd_uat_result_save",
+      "gsd_resume",
+      "gsd_milestone_status",
+      "gsd_journal_query",
+      "find",
+      "glob",
+      "grep",
+      "ls",
+      "read"
+    ],
+    "blockedTools": [
+      {
+        "name": "edit",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "write",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "gsd_exec",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "gsd_summary_save",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "gsd_save_gate_result",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "search-the-web",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "WebSearch",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "Bash",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "Write",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "Edit",
+        "reason": "forbidden during run-uat"
+      }
+    ],
+    "toolPresentationPlanId": "run-uat/default-v1"
+  },
+  "notes": "Self-contained `npm run test:e2e` harness (Playwright webServer auto-boots mock-mode server with isolated temp SQLite) exited 0 with 8/8 passing, covering the S02 read path: empty-inbox render, SSE live update without reload, In-Reply-To/References threading, and sandboxed-iframe HTML neutralization with plain-text fallback."
+}

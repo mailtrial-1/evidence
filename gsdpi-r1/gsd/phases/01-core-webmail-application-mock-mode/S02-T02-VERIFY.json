@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T02",
+  "unitId": "M001/S02/T02",
+  "timestamp": 1796715558873,
+  "passed": true,
+  "discoverySource": "task-plan",
+  "checks": [
+    {
+      "command": "npx tsc --noEmit && npx vitest run src/lib/mail/threading.test.ts src/lib/mail/transport.test.ts",
+      "exitCode": 0,
+      "durationMs": 7284,
+      "verdict": "pass"
+    }
+  ]
+}

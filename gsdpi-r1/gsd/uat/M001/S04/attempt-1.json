@@ -1,0 +1,147 @@
+{
+  "runId": "uat:M001:S04:attempt-1",
+  "attempt": 1,
+  "milestoneId": "M001",
+  "sliceId": "S04",
+  "uatType": "runtime-executable",
+  "verdict": "PASS",
+  "gateVerdict": "pass",
+  "evaluatedAt": "2026-12-08T23:35:14.003Z",
+  "worktreeRoot": "/home/ubuntu/mailtrial-gsdpi-r1",
+  "sourceRevision": "sha256:c2121c4622f7b41ce24c5f67a5efeeece674e18deae3ab5dfc12e681c7d1befe",
+  "browserToolsPresented": false,
+  "modePolicy": {
+    "browserTools": false,
+    "partialEligible": false,
+    "passWithHumanFollowUp": false,
+    "requiredAnyModes": [
+      "runtime"
+    ]
+  },
+  "checks": [
+    {
+      "id": "artifact-files-exist",
+      "description": "Verify UAT prerequisites exist on disk: e2e/organize.spec.ts, src/lib/mail/organize.test.ts, src/lib/mail/search.test.ts, src/lib/mail/perf.test.ts, the FTS5 migration SQL, and dev deps (playwright, next, vitest).",
+      "mode": "artifact",
+      "result": "PASS",
+      "evidence": [
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "6e69d6c6-ed81-40b6-bf02-83d63ddf80eb"
+        }
+      ],
+      "notes": "All required test files, key implementation files (organize.ts, query.ts, search.ts), the 20261208120000_add_fts5 migration, and playwright@1.65.2/vitest@3.2.7 deps are present; exit code 0."
+    },
+    {
+      "id": "e2e-organize-spec",
+      "description": "Playwright e2e/organize.spec.ts: star/unstar indicator flip + Starred folder, create + bulk-apply label, body-text search shows match/hides decoy, attachment-filename search, move-to-Trash + Restore, and Empty Trash.",
+      "mode": "runtime",
+      "result": "PASS",
+      "evidence": [
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "3c310b27-f974-4f13-a52b-435c151c280e"
+        }
+      ],
+      "notes": "6/6 tests passed (23.0s): starring indicator, label apply, body-term search, attachment search, trash/restore, empty trash."
+    },
+    {
+      "id": "perf-5000-messages",
+      "description": "npx vitest run src/lib/mail/perf.test.ts seeds 5,000 messages and asserts listThreads(pageSize:50) < 1000 ms and unique-term searchThreadIds < 500 ms.",
+      "mode": "runtime",
+      "result": "PASS",
+      "evidence": [
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "4a4d2180-9d5a-4c94-a9be-5068c887b92e"
+        }
+      ],
+      "notes": "perf.test.ts 2/2 tests passed (~3.18s test phase), thresholds asserted green; exit code 0."
+    },
+    {
+      "id": "unit-search-organize",
+      "description": "Unit/integration search+organize (search.test.ts, organize.test.ts): FTS subject/from/body/attachment-filename, label/hasAttachment/unread/date filters, virtual starred folder, cross-user isolation, idempotent no-ops, and bulk over owned subset.",
+      "mode": "runtime",
+      "result": "PASS",
+      "evidence": [
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "283e4794-98bf-4000-9bf6-6039459e87de"
+        }
+      ],
+      "notes": "23/23 tests passed (search.test.ts 13, organize.test.ts 10); exit code 0."
+    },
+    {
+      "id": "unit-edge-cases",
+      "description": "Remaining edge-case coverage: FTS5 index sync on insert/update/delete, CSRF mismatch (13 tests), session auth, and full search/organize regression.",
+      "mode": "runtime",
+      "result": "PASS",
+      "evidence": [
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "c14b84cd-fa18-494a-b7a3-3f63be05272b"
+        }
+      ],
+      "notes": "46/46 tests passed across 5 files (search 13, organize 10, session 7, fts 3, csrf 13); exit code 0."
+    }
+  ],
+  "presentation": {
+    "surface": "mcp",
+    "presentedTools": [
+      "gsd_uat_exec",
+      "gsd_uat_result_save",
+      "gsd_resume",
+      "gsd_milestone_status",
+      "gsd_journal_query",
+      "find",
+      "glob",
+      "grep",
+      "ls",
+      "read"
+    ],
+    "blockedTools": [
+      {
+        "name": "edit",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "write",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "gsd_exec",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "gsd_summary_save",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "gsd_save_gate_result",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "search-the-web",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "WebSearch",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "Bash",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "Write",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "Edit",
+        "reason": "forbidden during run-uat"
+      }
+    ],
+    "toolPresentationPlanId": "run-uat/default-v1"
+  },
+  "notes": "All runtime-executable UAT checks passed: 6/6 organize e2e tests, 5,000-message perf thresholds, and 46 unit/integration tests covering search, organize, FTS5 sync, cross-user isolation, idempotent no-ops, and CSRF are all green."
+}

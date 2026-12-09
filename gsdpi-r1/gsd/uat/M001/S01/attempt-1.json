@@ -1,0 +1,272 @@
+{
+  "runId": "uat:M001:S01:attempt-1",
+  "attempt": 1,
+  "milestoneId": "M001",
+  "sliceId": "S01",
+  "uatType": "runtime-executable",
+  "verdict": "PASS",
+  "gateVerdict": "pass",
+  "evaluatedAt": "2026-12-08T07:19:49.104Z",
+  "worktreeRoot": "/home/ubuntu/mailtrial-gsdpi-r1",
+  "sourceRevision": "sha256:714522312c15ddbcd086c5b31d04d3b222b087e3564480145fd08f8f11839fdb",
+  "browserToolsPresented": false,
+  "modePolicy": {
+    "browserTools": false,
+    "partialEligible": false,
+    "passWithHumanFollowUp": false,
+    "requiredAnyModes": [
+      "runtime"
+    ]
+  },
+  "checks": [
+    {
+      "id": "tc1-boot",
+      "description": "One-step boot: docker compose up -d --build boots app on :3000 in mock mode with migrations applied; curl HTTP 200; logs show migration messages.",
+      "mode": "runtime",
+      "result": "PASS",
+      "evidence": [
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "f824c101-641b-4cb9-9e58-8b0d861486ad"
+        },
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "1696b2fa-5d6f-4a31-b2f0-c832d8cfa404"
+        }
+      ],
+      "notes": "Fresh `docker compose down -v` then `up -d --build` (exit 0, image cached). Warm-up + UAT-specified `curl --retry-connrefused` both return HTTP 200. Fresh-boot logs: '1 migration found in prisma/migrations', 'Applying migration 20261208060635_init', 'All migrations have been successfully applied.' Restart logs: 'No pending migrations to apply.' (idempotent) + HTTP 200."
+    },
+    {
+      "id": "tc2-first-signup-admin",
+      "description": "First-signup → admin + deterministic inbox (POST /api/auth/signup alice → 201 role=admin inboundAddress=alice@mock.local).",
+      "mode": "runtime",
+      "result": "PASS",
+      "evidence": [
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "86580ed2-93c1-4a56-a1bd-1829b09c374c"
+        }
+      ],
+      "notes": "HTTP 201; body {\"localPart\":\"alice\",\"role\":\"admin\",\"inboundAddress\":\"alice@mock.local\"}."
+    },
+    {
+      "id": "tc3-dup-localpart",
+      "description": "Duplicate local-part: repeat signup localPart=alice → 409 (case-insensitive Alice also collides).",
+      "mode": "runtime",
+      "result": "PASS",
+      "evidence": [
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "86580ed2-93c1-4a56-a1bd-1829b09c374c"
+        }
+      ],
+      "notes": "Both `alice` and `Alice` returned 409 'Local part \"alice\" is already taken', confirming lowercase-canonicalized collision."
+    },
+    {
+      "id": "tc4-second-user",
+      "description": "Second user → non-admin (signup localPart=bob → 201 role=user inboundAddress=bob@mock.local).",
+      "mode": "runtime",
+      "result": "PASS",
+      "evidence": [
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "86580ed2-93c1-4a56-a1bd-1829b09c374c"
+        }
+      ],
+      "notes": "HTTP 201; body {\"localPart\":\"bob\",\"role\":\"user\",\"inboundAddress\":\"bob@mock.local\"}."
+    },
+    {
+      "id": "tc5-login-session",
+      "description": "Login sets session (POST /api/auth/login → 200, HTTP-only sid cookie; Secure in production; SameSite=Lax).",
+      "mode": "runtime",
+      "result": "PASS",
+      "evidence": [
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "e95b0080-440f-4e8f-a43e-42c66cc0078c"
+        }
+      ],
+      "notes": "HTTP 200. Set-Cookie: `sid=...; Path=/; Expires=...; Max-Age=604800; Secure; HttpOnly; SameSite=lax` (production container → Secure present), body resolves alice/admin."
+    },
+    {
+      "id": "tc6-session-me",
+      "description": "Session resolution: GET /api/auth/me with sid cookie → 200 {user:{localPart:alice, role:admin, status:active}}.",
+      "mode": "runtime",
+      "result": "PASS",
+      "evidence": [
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "e95b0080-440f-4e8f-a43e-42c66cc0078c"
+        }
+      ],
+      "notes": "HTTP 200; {\"user\":{\"id\":\"...\",\"localPart\":\"alice\",\"displayName\":\"Alice\",\"role\":\"admin\",\"status\":\"active\"}}. curl sends the Secure cookie to localhost (trustworthy loopback context)."
+    },
+    {
+      "id": "tc7-logout",
+      "description": "Logout: POST /api/auth/logout → 200 {ok:true}; subsequent /api/auth/me → {user:null}.",
+      "mode": "runtime",
+      "result": "PASS",
+      "evidence": [
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "e95b0080-440f-4e8f-a43e-42c66cc0078c"
+        }
+      ],
+      "notes": "logout HTTP 200 {\"ok\":true}; immediate /me HTTP 200 {\"user\":null}."
+    },
+    {
+      "id": "tc8-rate-limit",
+      "description": "Login rate limit: 6 wrong-password logins for one account; 6th returns 429 with retryAfterSeconds:900.",
+      "mode": "runtime",
+      "result": "PASS",
+      "evidence": [
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "8fc06410-34e9-45c0-9990-539fff69603b"
+        }
+      ],
+      "notes": "Attempts 1-5 returned 401 'Invalid credentials'; attempt 6 returned 429 {\"error\":\"Too many failed login attempts...\",\"retryAfterSeconds\":900}."
+    },
+    {
+      "id": "tc9-regression",
+      "description": "Automated regression: npm run test:e2e (Playwright e2e/auth.spec.ts) and npm test (51 Vitest tests) — all pass.",
+      "mode": "runtime",
+      "result": "PASS",
+      "evidence": [
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "1f3b3faa-1ef3-4c2f-9da8-cea3316e3d48"
+        },
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "ce5a4303-9e25-446a-9394-dab1189b9333"
+        }
+      ],
+      "notes": "npm test: 7 files / 51 tests passed (exit 0). npm run test:e2e: 5 passed in 12.0s (exit 0)."
+    },
+    {
+      "id": "edge-short-password",
+      "description": "Edge case: short password (<12 chars) → 400.",
+      "mode": "runtime",
+      "result": "PASS",
+      "evidence": [
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "86580ed2-93c1-4a56-a1bd-1829b09c374c"
+        }
+      ],
+      "notes": "HTTP 400 {\"error\":\"Password must be at least 12 characters\"}."
+    },
+    {
+      "id": "edge-signup-disabled",
+      "description": "Edge case: app_settings.signup_enabled=false → signup returns 403 'Public sign-up is currently disabled'.",
+      "mode": "runtime",
+      "result": "PASS",
+      "evidence": [
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "df39cd23-467c-4f11-ae61-d0997dc4c814"
+        }
+      ],
+      "notes": "Toggled setting via prisma inside the container; signup returned 403 'Public sign-up is currently disabled'; restored true and a fresh signup returned 201 again."
+    },
+    {
+      "id": "edge-mock-inbound",
+      "description": "Edge case: POST /api/dev/mock-inbound — malformed JSON → 400; no local-user match → 404; valid recipient → 200 delivered.",
+      "mode": "runtime",
+      "result": "PASS",
+      "evidence": [
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "374dacf8-d82e-4e8c-a28c-b803d474b51a"
+        }
+      ],
+      "notes": "Malformed JSON → 400 'invalid JSON body'; unknown recipient → 404 'no local user matches'; alice@mock.local → 200 {\"delivered\":1}. The 'MAIL_TRANSPORT != mock → 404' branch is the inverse of this slice's mock runtime and not exercisable without flipping transport (mock-mode behavior fully verified)."
+    },
+    {
+      "id": "edge-case-insensitive",
+      "description": "Edge case: local-part is lowercase-canonicalized at signup and login (Alice ≡ alice).",
+      "mode": "runtime",
+      "result": "PASS",
+      "evidence": [
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "86580ed2-93c1-4a56-a1bd-1829b09c374c"
+        }
+      ],
+      "notes": "Verified via tc3 collision: signup with localPart 'Alice' canonicalized to 'alice' and returned 409 (already taken)."
+    },
+    {
+      "id": "edge-createinbox-rollback",
+      "description": "Edge case: createInbox failure during signup → 502 with no partial user row (transactional rollback).",
+      "mode": "artifact",
+      "result": "PASS",
+      "evidence": [
+        {
+          "kind": "gsd_uat_exec",
+          "ref": "d1c86579-f386-4a24-93d7-44c4313d6c6f"
+        }
+      ],
+      "notes": "Verified by source structure: mailTransport.createInbox (signup route line 105) runs BEFORE prisma.$transaction { tx.user.create } (lines 117-120) and returns 502 'Could not create your inbound inbox' on throw (lines 107-110), so a createInbox failure writes no user row. Not runtime-triggerable in mock mode (createInbox only throws on empty local-part, which validation rejects first); no fault-injection path exists."
+    }
+  ],
+  "presentation": {
+    "surface": "mcp",
+    "presentedTools": [
+      "gsd_uat_exec",
+      "gsd_uat_result_save",
+      "gsd_resume",
+      "gsd_milestone_status",
+      "gsd_journal_query",
+      "find",
+      "glob",
+      "grep",
+      "ls",
+      "read"
+    ],
+    "blockedTools": [
+      {
+        "name": "edit",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "write",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "gsd_exec",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "gsd_summary_save",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "gsd_save_gate_result",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "search-the-web",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "WebSearch",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "Bash",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "Write",
+        "reason": "forbidden during run-uat"
+      },
+      {
+        "name": "Edit",
+        "reason": "forbidden during run-uat"
+      }
+    ],
+    "toolPresentationPlanId": "run-uat/default-v1"
+  },
+  "notes": "All 9 test cases and 5 edge cases pass: one-step docker boot (migrations applied + idempotent no-pending on restart, HTTP 200), first-user admin deterministic inbox, duplicate/case-insensitive 409, second-user non-admin, login session cookie (HttpOnly/Secure/SameSite=Lax), /api/auth/me resolution, logout, login rate-limit (6th→429 retryAfterSeconds:900), and 51 Vitest + 5 Playwright regression tests all green."
+}

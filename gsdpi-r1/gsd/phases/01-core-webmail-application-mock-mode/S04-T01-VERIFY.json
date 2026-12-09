@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T01",
+  "unitId": "M001/S04/T01",
+  "timestamp": 1796758141183,
+  "passed": true,
+  "discoverySource": "task-plan",
+  "checks": [
+    {
+      "command": "npx tsc --noEmit && npx vitest run src/lib/mail/fts.test.ts",
+      "exitCode": 0,
+      "durationMs": 6811,
+      "verdict": "pass"
+    }
+  ]
+}
