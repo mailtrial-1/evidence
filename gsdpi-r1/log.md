@@ -32,3 +32,4 @@ Times in UTC. Types: start, clarification, approval, nudge, fix, note, stop. Une
 | 2026-12-09T03:35:24Z | note | Tester exited GSD in the tmux TUI (auto mode had been paused since 00:19:34; no further agent activity) | Close |
 | 2026-12-09T03:38:51Z | note | Forgejo token gsdpi-r1 deleted and user trial-gsdpi-r1 blocked (prohibit_login); temporary admin token removed; repo and tag trial/gsdpi-r1 kept | Run-commands section 6 |
 | 2026-12-09T03:40:01Z | note | Tester disabled the OpenRouter key mailtrial-gsdpi-r1 and reset the Mailtrap token (old token invalid) | Run-commands section 6 |
+| 2026-12-09T03:40:32Z | stop | Trial failed by tester decision: no mock-mode acceptance run. Acceptance items 1-10 scored Fail (not run), 11-18 Fail (not built): 0 of 18. Gates G1, G9, G10 left Not tested; G4 and G8 Fail | Scoring |
