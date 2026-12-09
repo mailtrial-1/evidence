@@ -1,0 +1,1 @@
+archon-r1 was dropped from round 1 before T1: Archon's bundled workflows require a forge plugin for the repo remote (GitHub only); the lab is Forgejo-only. No model call, no build, no cost. Only the intervention log and spec provenance are kept.
