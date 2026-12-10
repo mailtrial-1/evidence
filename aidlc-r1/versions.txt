@@ -1,0 +1,4 @@
+aidlc aidlc 2.12.0 (runtime 2.12.0)
+opencode 1.19.6
+node v22.23.5
+6.8.0-147-generic

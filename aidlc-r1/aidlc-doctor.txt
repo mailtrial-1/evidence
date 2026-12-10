@@ -1,0 +1,18 @@
+AI-DLC doctor
+
+Machine
+  warn  Runtime hook PATH: aidlc is missing
+        fix: Add ~/.local/bin to the PATH opencode starts with (the PATH line in /etc/environment, ENV_PATH in /etc/login.defs, or a PATH= line in ~/.config/environment.d/*.conf), not only an interactive shell rc file.
+  ok    10 checks passed
+
+Project (.aidlc, opencode)
+  warn  Hook failures, the latest within the last day: continue-workflow x1 (last 2026-12-10T07:59:15Z), top reasons: 1x "recursion guard released the stop (no-progress block cap 8 reached; stop_hook_active=false)"
+        fix: a hook hit a failure it could not report at the time and carried on. Read /home/ubuntu/mailtrial-aidlc-r1/aidlc/spaces/default/intents/261210-build-spec/.aidlc-engine/hooks-health/continue-workflow.drops for every line and fix the cause; this warning clears 24 hours after the latest failure, or when you delete the file
+  ok    40 checks passed
+
+Framework integrity
+  ok    all 12 checks passed
+
+0 problems, 2 warnings.
+Warnings are advisory - if everything works, ignore them.
+Add --verbose to see every check.

@@ -1,0 +1,4 @@
+  Updated. Your open work (default/261210-build-spec) carries on.
+configured /home/ubuntu/mailtrial-aidlc-r1 for opencode 2.12.0; next: run `opencode`, then `/aidlc --doctor`
+Outstanding actions:
+  runtime: aidlc is absent from the non-interactive hook PATH - run `aidlc config runtime`

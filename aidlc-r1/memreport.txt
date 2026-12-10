@@ -1,0 +1,7 @@
+samples: 4838  from 2026-12-10T01:35:12Z to 2026-12-10T15:17:45Z
+peak mem used MB:  9323
+min mem avail MB:  2637
+peak swap used MB: 662
+peak PSI full avg10: 5.40
+OOM kills:
+  none
