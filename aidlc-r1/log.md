@@ -42,3 +42,4 @@ Times in UTC. Types: start, clarification, approval, nudge, fix, note, stop. Une
 | 2026-12-10T23:48:39Z | note | Tester disabled the OpenRouter key mailtrial-aidlc-r1 | Run-commands section 6 |
 | 2026-12-10T23:49:01Z | note | Claude session cost (API-equivalent): 249 calls to claude-opus-5-5 from 2026-12-10T00:02Z to 23:49Z, priced at Opus 5.5 API rates: $21.01. Includes the Ruflo and AI-DLC setup research and setup-doc sections, the aidlc-r1 start steps, live monitoring and delegate gate answers, evidence, scoring and close | Cost record |
 | 2026-12-10T23:49:00Z | note | VM shut down (virsh shutdown mailtrial, by the assistant at the tester's request). Cloudflare and Mailtrap tokens not rotated (no leak found). Trial closed | Run-commands section 6 |
+| 2026-12-11T00:00:48Z | note | G6 Fail confirmed by the tester (u1 shipped a plain textarea; rich text was in its scope) | Scoring |
