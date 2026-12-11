@@ -1,0 +1,19 @@
+04:29:41Z
+
+> mailtrial@0.1.0 provision
+> tsx scripts/provision.ts
+
+ProvisionHttpError: HTTP 400 POST /zones/0817f5efa16a581ea91b49a28c5db429/dns_records: An A, AAAA, or CNAME record with that host already exists. For more details, refer to <https://developers.cloudflare.com/dns/manage-dns-records/troubleshooting/records-with-same-name/>.
+    at JsonClient.request (/home/ubuntu/accept-ruflo-r1/src/lib/provision/http.ts:38:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CloudflareClient.createDnsRecord (/home/ubuntu/accept-ruflo-r1/src/lib/provision/cloudflare.ts:59:17)
+    at async provision (/home/ubuntu/accept-ruflo-r1/src/lib/provision/plan.ts:122:23)
+    at async main (/home/ubuntu/accept-ruflo-r1/scripts/provision.ts:32:22) {
+  status: 400,
+  body: { result: null, success: false, errors: [ [Object] ], messages: [] }
+}
+exit=1
+04:29:44Z
+--- .env diff (keys whose values changed)
+changed: [] added: []
+status identical

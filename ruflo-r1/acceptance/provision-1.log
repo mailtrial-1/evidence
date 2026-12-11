@@ -1,0 +1,24 @@
+2026-12-11T03:56:01Z
+
+> mailtrial@0.1.0 provision
+> tsx scripts/provision.ts
+
+Provision complete.
+{
+  "slug": "ruflo-r1",
+  "createdAt": "2026-12-11T03:56:02.739Z",
+  "dnsRecordIds": [
+    "17139223c4441fec5efd2116cc9fb559",
+    "016be789e9972d6789617044c0307ff9",
+    "ce21d2e3d098db2149d6b7419f803dfc",
+    "61951c3d756adc0c56c76909d1664fb4",
+    "5acbf330259dccc7dee42071f47e1ede"
+  ],
+  "sendingDomainId": "1365536",
+  "tunnelId": "9902e724-5076-4716-9fdd-7eceef3b32a8",
+  "cnameRecordId": "031804868fa4b34f7c1036c6811e7bf9",
+  "inboundFolderId": "5241",
+  "webhookId": ""
+}
+exit=0
+2026-12-11T04:26:27Z

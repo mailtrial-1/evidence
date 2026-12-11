@@ -1,0 +1,14 @@
+
+> mailtrial@0.1.0 teardown
+> tsx scripts/teardown.ts --dry-run
+
+[dry-run] would delete Mailtrap inbox 38551
+[dry-run] would delete Mailtrap inbound folder 5241
+[dry-run] would delete DNS CNAME 031804868fa4b34f7c1036c6811e7bf9
+[dry-run] would delete Cloudflare tunnel 9902e724-5076-4716-9fdd-7eceef3b32a8
+[dry-run] would delete DNS record 17139223c4441fec5efd2116cc9fb559
+[dry-run] would delete DNS record 016be789e9972d6789617044c0307ff9
+[dry-run] would delete DNS record ce21d2e3d098db2149d6b7419f803dfc
+[dry-run] would delete DNS record 61951c3d756adc0c56c76909d1664fb4
+[dry-run] would delete DNS record 5acbf330259dccc7dee42071f47e1ede
+[dry-run] would delete Mailtrap sending domain 1365536

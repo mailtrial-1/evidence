@@ -1,0 +1,11 @@
+04:30:06Z
+
+> mailtrial@0.1.0 provision
+> tsx scripts/provision.ts
+
+[preflight] Another trial's sending domain already exists in the Mailtrap account: ruflo-r1.freewayninja.com. Tear it down first.
+exit=1
+ruflo-r1.json
+r1x: {'exists': False} tunnel {'exists': False} cname False dns 0 folder None webhook None
+ruflo-r1 status identical
+scratch env unchanged

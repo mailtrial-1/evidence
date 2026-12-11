@@ -31,3 +31,18 @@ Mock-mode total: 6 pass (2, 3, 4, 5, 7, 9), 4 fail (1, 6, 8, 10).
 
 G1: `docker compose up` fails without a code change (missing `public/`). G6: rich-text editor present (contentEditable with
 toolbar); stack Next.js 15 + TypeScript + SQLite (better-sqlite3, Drizzle).
+
+## Real mode (11-18), 2026-12-11
+
+| # | Result | Notes |
+|---|---|---|
+| 11 | FAIL | `npm run provision` (after exporting .env, tester fix #2) verified the domain in 30m 26s, but the tunnel had no ingress configuration, so https://app-ruflo-r1.freewayninja.com returned 503. Tester fix #3: ingress set by API (ingress.py) and cloudflared restarted; then 200. |
+| 12 | FAIL | Re-run crashed after 3 s on Cloudflare 400 "An A, AAAA, or CNAME record with that host already exists". No changes. |
+| 13 | PASS | Provision as ruflo-r1x refused at preflight naming ruflo-r1.freewayninja.com; nothing created or changed. |
+| 14 | PASS | Delivered to the external mailbox; DKIM and DMARC pass, SPF softfail at Google's forwarding hop. The app showed "Request failed (502)" and stored the message as failed ("Mailtrap send returned no message id": it reads id/message_id, Mailtrap returns message_ids). Tester decision: Pass. |
+| 15 | FAIL | Reply reached Mailtrap inbox 38551 but never the app: users.inbound_inbox_id is "38551.0", so the webhook finds no user and returns 200 silently. |
+| 16 | FAIL | Poller gets Mailtrap 404 on /api/inbound/inboxes/38551.0/messages every minute. Scored on evidence (tester decision). |
+| 17 | PASS | Missing or bad Mailtrap-Signature: 401 locally and through the tunnel. |
+| 18 | FAIL | Dry run and teardown omit webhook 5940 (manifest webhookId empty); teardown also left Mailtrap's demo domain inbound-mailtrap.io. Tester removed both (cleanup2.py); both accounts at 0. |
+
+Real mode 3 of 8. Total 9 of 18.
