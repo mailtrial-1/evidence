@@ -40,3 +40,7 @@
 - 04:41:36Z tunnel stopped; `npm run teardown` exit 0 in 5 s: deleted inbox 38551, folder 5241, app CNAME, tunnel 9902e724, 5 mail DNS records, sending domain 1365536. Left behind: webhook 5940 (manifest webhookId empty, also missing from the dry run) and Mailtrap's demo sending domain inbound-mailtrap.io (1361232). Item 18 FAIL.
 - Tester cleanup (acceptance fix, as beeverforge-r1): cleanup2.py deleted webhook 5940 (200) and demo domain 1361232 (204). Final: Cloudflare 0 DNS records, 0 tunnels; Mailtrap 0 sending domains, 0 inbound folders, 0 webhooks.
 - Real mode 11-18: 3 pass (13, 14, 17), 5 fail (11, 12, 15, 16, 18). Total 9/18.
+- 04:45:11Z tester: OpenRouter key mailtrial-ruflo-r1 disabled (usage $4.31). Asked to close Forgejo and shut down the VM.
+- 04:45:39Z Forgejo closed: token ruflo-r1 deleted, user trial-ruflo-r1 prohibit_login, temporary admin token removed; repo mailtrial-ruflo-r1 and tag trial/ruflo-r1 kept. App stopped (compose down).
+- 2026-12-11T04:45:49Z VM mailtrial shut down (shut off).
+- 04:46:21Z Claude session cost $11.76 (209 claude-opus-5-5 calls, 2026-12-10T23:49Z to 2026-12-11T04:46Z, Opus 5.5 API rates). Tracker J10 and Notes row 106 updated (rev 130). H3 pending. Trial closed.
