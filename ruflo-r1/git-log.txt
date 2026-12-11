@@ -1,0 +1,1 @@
+7f91fef MailTrial Tester 2026-12-11T01:22:40+00:00 MailTrial: multi-user webmail app (Next.js + SQLite + Mailtrap)

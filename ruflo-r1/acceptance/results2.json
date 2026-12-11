@@ -1,0 +1,83 @@
+{
+  "aliceInbox": [
+    {
+      "subject": "Hostile",
+      "from": "Mallory <mallory@evil.example>",
+      "threadId": "f854bee5-219c-4bb8-947c-d38d4fa03a5a"
+    },
+    {
+      "subject": "Fwd: Q3 report",
+      "from": "Alice <alice@localhost>",
+      "threadId": "e95a3de3-6883-4561-ae0d-0f8b863766f1"
+    }
+  ],
+  "aliceThread": [
+    {
+      "from": "Alice <alice@localhost>",
+      "subject": "Q3 report",
+      "at": 1796955111403,
+      "snippet": "Hello Bob, the Q3 report is attached."
+    },
+    {
+      "from": "Bob <bob@localhost>",
+      "subject": "Re: Q3 report",
+      "at": 1796955117915,
+      "snippet": "Thanks Alice, got it.On 2026-12-11T02:11:51.408Z, "
+    },
+    {
+      "from": "Alice <alice@localhost>",
+      "subject": "Fwd: Q3 report",
+      "at": 1796955126303,
+      "snippet": "On 2026-12-11T02:11:51.403Z, Alice  wrote:\nHello B"
+    }
+  ],
+  "aliceSent": [
+    {
+      "subject": "Fwd: Q3 report",
+      "threadId": "e95a3de3-6883-4561-ae0d-0f8b863766f1"
+    }
+  ],
+  "bob": {
+    "inbox": [],
+    "trash": [
+      "Re: Q3 report"
+    ]
+  },
+  "trashRows": 1,
+  "restoreRequests": [
+    {
+      "status": 200,
+      "body": "{\"ok\":true}",
+      "sent": "{\"action\":\"restore\",\"messageIds\":[3]}"
+    }
+  ],
+  "bobAfter": {
+    "inbox": [],
+    "trash": [
+      "Re: Q3 report"
+    ]
+  },
+  "m_inbox": {
+    "sw": 390,
+    "cw": 390
+  },
+  "m_thread": {
+    "sw": 390,
+    "cw": 390
+  },
+  "m_replyVisible": true,
+  "m_compose": {
+    "sw": 390,
+    "cw": 390
+  },
+  "m_send": {
+    "x": 101.875,
+    "y": 580,
+    "width": 61.046875,
+    "height": 31
+  },
+  "m_admin": {
+    "sw": 390,
+    "cw": 390
+  }
+}

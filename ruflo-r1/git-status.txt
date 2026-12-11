@@ -1,0 +1,17 @@
+?? .agents/
+?? .claude-flow/
+?? .claude/
+?? .hive-mind/
+?? .mcp.json
+?? .swarm/
+!! .claude-flow/console/
+!! .claude-flow/data/
+!! .claude-flow/hive-mind/bootstrap.secret
+!! .claude-flow/sessions/
+!! .env
+!! .next/
+!! .swarm/agentdb-memory.db
+!! .swarm/memory.db
+!! next-env.d.ts
+!! node_modules/
+!! tsconfig.tsbuildinfo

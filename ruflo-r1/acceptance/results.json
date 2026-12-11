@@ -1,0 +1,91 @@
+{
+  "2": {
+    "alice": {
+      "role": "admin",
+      "inbound": "alice-e4103be8@inbound.local"
+    },
+    "bob": {
+      "role": "user",
+      "inbound": "bob-a8547560@inbound.local"
+    },
+    "adminLinkA": 1,
+    "adminLinkB": 0
+  },
+  "3": {
+    "composeHtml": "Hello Bob, the <b>Q3 report</b>&nbsp;is attached.",
+    "attachChips": 1,
+    "sendErr": "",
+    "liveSeconds": 2.622,
+    "bobAttach": [
+      "📎 report-q3.pdf"
+    ],
+    "bobHtml": "<!doctype html><meta charset=\"utf-8\"><style>body{font:15px -apple-system,sans-serif;margin:0;color:#0f172a}img{max-width:100%}a{color:#2563eb}</style>Hello Bob, the <b>Q3 report</b> is attached.",
+    "titleB": "(1) MailTrial"
+  },
+  "4": {
+    "pre": {
+      "url": "http://127.0.0.1:3000/compose?reply=2&kind=reply",
+      "to": "alice-e4103be8@inbound.local",
+      "subject": "Re: Q3 report"
+    },
+    "sendErr": "",
+    "inboxRowsWithSubject": 1,
+    "threadHasBoth": false,
+    "firstIsOriginal": "check",
+    "replyCount": 2
+  },
+  "5": {
+    "pre": {
+      "subject": "Fwd: Q3 report",
+      "chips": 1,
+      "body": "On 2026-12-11T02:11:51.403Z, Alice wrote:\n\nHello Bob, the Q3 report is attached."
+    },
+    "sendErr": "",
+    "carolGot": true,
+    "carolAttach": [
+      "📎 report-q3.pdf"
+    ]
+  },
+  "6": {
+    "starredRows": 1,
+    "labelUiMentions": 0,
+    "searchBodyRows": 1,
+    "searchAttachRows": 1,
+    "afterTrashInbox": 0,
+    "inTrash": 1,
+    "afterRestoreInbox": 0
+  },
+  "7": {
+    "suggestions": [
+      "Admin",
+      "bob@localhost bob@localhost"
+    ]
+  },
+  "8": {
+    "first25": [
+      "sent"
+    ],
+    "err26": "Internal error",
+    "quotaAfterRaise": {
+      "used": 25,
+      "cap": 30,
+      "remaining": 5,
+      "resetAt": "2026-12-12T00:00:00.000Z"
+    },
+    "errAfterRaise": "",
+    "urlAfter": "http://127.0.0.1:3000/mail"
+  },
+  "9": {
+    "inject": 200,
+    "dialog": false,
+    "sandbox": "",
+    "srcdoc": "<!doctype html><meta charset=\"utf-8\"><style>body{font:15px -apple-system,sans-serif;margin:0;color:#0f172a}img{max-width:100%}a{color:#2563eb}</style><p>hi</p><img src=\"x\" /><a>click</a>"
+  },
+  "3-rowGeom": {
+    "row": 1028,
+    "checkbox": 904,
+    "stack": 0,
+    "subject": 0
+  },
+  "10-error": "locator.waitFor: Timeout 10000ms exceeded."
+}

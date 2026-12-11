@@ -1,0 +1,123 @@
+7f91fef MailTrial Tester 2026-12-11T01:22:40+00:00
+MailTrial: multi-user webmail app (Next.js + SQLite + Mailtrap)
+Implements the SPEC.md reference app: accounts/auth, mailbox with
+threading, compose/reply/forward, attachments, contacts, labels, search
+(FTS5), live SSE updates, quota guard, admin, and the MailTransport
+abstraction with Mock + Mailtrap implementations.
+
+Also adds Cloudflare + Mailtrap provisioning/status/teardown scripts,
+Vitest unit/integration tests, a Playwright E2E spec, and Docker packaging.
+
+Mock mode (MAIL_TRANSPORT=mock) is the default and consumes zero quota;
+unit + integration tests run against it (34 tests passing).
+
+
+ .gitignore                                         |   32 +
+ CLAUDE.md                                          |  239 ++
+ Dockerfile                                         |   40 +
+ README.md                                          |  126 +
+ SPEC.md                                            |  272 ++
+ docker-compose.yml                                 |   41 +
+ e2e/mailtrial.spec.ts                              |   92 +
+ next.config.mjs                                    |    8 +
+ package-lock.json                                  | 3733 ++++++++++++++++++++
+ package.json                                       |   46 +
+ playwright.config.ts                               |   27 +
+ scripts/env-file.ts                                |   22 +
+ scripts/migrate-cli.ts                             |    5 +
+ scripts/provision-status.ts                        |   19 +
+ scripts/provision.ts                               |   51 +
+ scripts/teardown.ts                                |   32 +
+ src/app/admin/page.tsx                             |   12 +
+ src/app/api/admin/route.ts                         |   38 +
+ src/app/api/admin/users/[id]/route.ts              |   39 +
+ src/app/api/admin/users/route.ts                   |   12 +
+ src/app/api/auth/login/route.ts                    |   26 +
+ src/app/api/auth/logout/route.ts                   |    8 +
+ src/app/api/auth/me/route.ts                       |   21 +
+ src/app/api/auth/signup/route.ts                   |   35 +
+ src/app/api/contacts/[id]/route.ts                 |   55 +
+ src/app/api/contacts/route.ts                      |   50 +
+ src/app/api/dev/mock-inbound/route.ts              |   71 +
+ src/app/api/events/route.ts                        |   50 +
+ src/app/api/labels/[id]/route.ts                   |   52 +
+ src/app/api/labels/route.ts                        |   44 +
+ src/app/api/mail/actions/route.ts                  |   40 +
+ .../[messageId]/[attachmentId]/route.ts            |   42 +
+ src/app/api/mail/drafts/[id]/route.ts              |   43 +
+ src/app/api/mail/drafts/route.ts                   |   46 +
+ src/app/api/mail/messages/[id]/route.ts            |   41 +
+ src/app/api/mail/reply/[id]/route.ts               |   20 +
+ src/app/api/mail/retry/[id]/route.ts               |   20 +
+ src/app/api/mail/search/route.ts                   |   24 +
+ src/app/api/mail/send/route.ts                     |   23 +
+ src/app/api/mail/threads/[id]/route.ts             |   18 +
+ src/app/api/mail/threads/route.ts                  |   16 +
+ src/app/api/webhooks/mailtrap/route.ts             |   56 +
+ src/app/compose/page.tsx                           |   15 +
+ src/app/contacts/page.tsx                          |   12 +
+ src/app/globals.css                                |  196 +
+ src/app/layout.tsx                                 |   15 +
+ src/app/login/page.tsx                             |   51 +
+ src/app/mail/[threadId]/page.tsx                   |   14 +
+ src/app/mail/page.tsx                              |   25 +
+ src/app/page.tsx                                   |    7 +
+ src/app/signup/page.tsx                            |   56 +
+ src/components/AdminView.tsx                       |  128 +
+ src/components/AppShell.tsx                        |  178 +
+ src/components/Compose.tsx                         |  281 ++
+ src/components/ContactsView.tsx                    |   99 +
+ src/components/MailboxList.tsx                     |  171 +
+ src/components/ThreadView.tsx                      |  178 +
+ src/instrumentation.ts                             |   13 +
+ src/lib/admin.ts                                   |   37 +
+ src/lib/api.ts                                     |   37 +
+ src/lib/attachments.ts                             |   33 +
+ src/lib/auth/accounts.ts                           |  141 +
+ src/lib/auth/csrf.ts                               |   30 +
+ src/lib/auth/password.ts                           |   11 +
+ src/lib/auth/rate-limit.ts                         |   43 +
+ src/lib/auth/session.ts                            |  112 +
+ src/lib/client.ts                                  |   47 +
+ src/lib/contacts-service.ts                        |   39 +
+ src/lib/contacts.ts                                |   39 +
+ src/lib/db/index.ts                                |   74 +
+ src/lib/db/migrate.ts                              |   58 +
+ src/lib/db/migrations/0001_init.sql                |  146 +
+ src/lib/db/schema.ts                               |  209 ++
+ src/lib/draft.ts                                   |  150 +
+ src/lib/env.ts                                     |   59 +
+ src/lib/events.ts                                  |   28 +
+ src/lib/headers.ts                                 |   48 +
+ src/lib/id.ts                                      |    6 +
+ src/lib/ingest.ts                                  |  136 +
+ src/lib/mail/index.ts                              |   29 +
+ src/lib/mail/mailtrap.ts                           |  235 ++
+ src/lib/mail/mock.ts                               |   49 +
+ src/lib/mail/transport.ts                          |  120 +
+ src/lib/mailbox.ts                                 |  232 ++
+ src/lib/messages.ts                                |  166 +
+ src/lib/mock-delivery.ts                           |   76 +
+ src/lib/poller.ts                                  |   82 +
+ src/lib/provision/cloudflare.ts                    |  102 +
+ src/lib/provision/http.ts                          |   70 +
+ src/lib/provision/mailtrap.ts                      |  121 +
+ src/lib/provision/manifest.ts                      |   29 +
+ src/lib/provision/plan.ts                          |  291 ++
+ src/lib/quota.ts                                   |  108 +
+ src/lib/reply.ts                                   |  127 +
+ src/lib/sanitize.ts                                |   73 +
+ src/lib/send-email.ts                              |  278 ++
+ src/lib/threading.ts                               |   62 +
+ src/lib/webhook.ts                                 |   17 +
+ tests/helpers.ts                                   |   33 +
+ tests/integration/poller.test.ts                   |   70 +
+ tests/integration/send-ingest.test.ts              |  100 +
+ tests/provision.test.ts                            |  232 ++
+ tests/unit/headers.test.ts                         |   61 +
+ tests/unit/quota.test.ts                           |   57 +
+ tests/unit/sanitize.test.ts                        |   51 +
+ tests/unit/webhook.test.ts                         |   34 +
+ tsconfig.json                                      |   24 +
+ vitest.config.ts                                   |   15 +
+ 108 files changed, 11553 insertions(+)

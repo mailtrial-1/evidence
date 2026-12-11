@@ -1,0 +1,3 @@
+SPEC.md copied 2026-12-11 from ~/mailtrial/aidlc-r1 (spec revision 29)
+bytes: 23855
+sha256: d7e665dfdc64162136049502e164b204ba2c8166c7eb61ad15e8b7472b9e458a
