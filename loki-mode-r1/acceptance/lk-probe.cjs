@@ -1,0 +1,11 @@
+const { chromium } = require('/home/ubuntu/acc-lk/node_modules/playwright');
+(async () => { const br = await chromium.launch(); const p = await (await br.newContext()).newPage();
+  await p.goto('http://127.0.0.1:3000/'); await p.getByRole('button', { name: 'Need an account? Sign up' }).click().catch(()=>{});
+  await p.getByRole('button', { name: 'Have an account? Log in' }).click(); await p.locator('#localPart').fill('bob'); await p.locator('#password').fill('acceptance-password-1');
+  await p.getByRole('button', { name: 'Log in', exact: true }).click(); await p.locator('.app-shell').waitFor();
+  const res = await p.evaluate(async () => { const m = await (await fetch('/api/messages?folder=inbox')).json(); const t = m.items[m.items.length-1];
+    const r = await fetch('/api/threads/' + t.threadId); return { n: m.items.length, first: { subject: t.subject, threadId: t.threadId, hasAtt: t.hasAttachment }, status: r.status, body: (await r.text()).slice(0, 600) }; });
+  console.log(JSON.stringify(res, null, 1));
+  const errs = []; p.on('console', (m) => m.type() === 'error' && errs.push(m.text())); p.on('pageerror', (e) => errs.push('PAGEERR ' + e.message));
+  await p.locator('.message-row').last().click(); await new Promise((r) => setTimeout(r, 3000)); console.log('thread-pane', await p.locator('.thread-pane').count(), errs.slice(0, 5));
+  await br.close(); })();

@@ -1,0 +1,97 @@
+{
+ "10": {
+  "inbox": {
+   "scrollW": 390,
+   "clientW": 390
+  },
+  "rowBoxes": {
+   "row": null,
+   "from": null,
+   "subject": null,
+   "sidebar": {
+    "x": 0,
+    "y": 0,
+    "width": 60,
+    "height": 844
+   }
+  },
+  "compose": {
+   "scrollW": 390,
+   "clientW": 390
+  },
+  "sendBox": {
+   "x": 40,
+   "y": 720.796875,
+   "width": 65.046875,
+   "height": 35
+  },
+  "admin": {
+   "scrollW": 486,
+   "clientW": 390
+  },
+  "capBox": {
+   "x": 338.015625,
+   "y": 414.921875,
+   "width": 80,
+   "height": 37
+  }
+ },
+ "3-api": {
+  "q3Html": "<p>Thanks Alice, got it.</p>\n\nOn 12/13/2026, 4:02:35 AM, alice@mailtrial.local wrote:\n&gt; Q3 report is attached.\n&gt;  * one",
+  "q3Text": "Thanks Alice, got it.\n\nOn 12/13/2026, 4:02:35 AM, alice@mailtrial.local wrote: > Q3 report is attached.\n> * one",
+  "attMsgHasAttachment": false,
+  "attMsgAttachments": [],
+  "aliceSentCopyAttachments": [
+   "report-q3.pdf"
+  ]
+ },
+ "4-api": {
+  "prefill": {
+   "to": [
+    "mailtrial-alice-94b62fe8@inbound-mailtrap.io"
+   ],
+   "subject": "Re: Q3 report",
+   "quoteStart": "\n\nOn 12/13/2026, 4:05:20 AM, alice@mailtrial.local wrote:\n> Q3 report is attache",
+   "keys": [
+    "to",
+    "cc",
+    "subject",
+    "quote",
+    "attachments",
+    "references",
+    "inReplyTo"
+   ]
+  },
+  "send": 200,
+  "aliceInboxSubjects": [],
+  "threadMessages": null
+ },
+ "5-api": {
+  "prefill": {
+   "subject": "Fwd: Q3 report (attachment)",
+   "keys": [
+    "to",
+    "cc",
+    "subject",
+    "quote",
+    "attachments",
+    "references",
+    "inReplyTo"
+   ],
+   "attachments": [
+    {
+     "filename": "report-q3.pdf",
+     "contentType": "application/pdf",
+     "contentId": null
+    }
+   ]
+  },
+  "send": 200,
+  "carol": null
+ },
+ "6-error": "locator.click: Timeout 30000ms exceeded.",
+ "9-api": {
+  "stored": "<p>hi</p><img src=\"x\" /><a>click</a>",
+  "snippet": "hi"
+ }
+}

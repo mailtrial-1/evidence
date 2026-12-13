@@ -1,0 +1,48 @@
+{
+ "3": {
+  "send": 200,
+  "bobHas": true,
+  "bobHasAttachment": false,
+  "bobAttachments": []
+ },
+ "4": {
+  "replyTo": [
+   "mailtrial-alice-894d3eef@inbound-mailtrap.io"
+  ],
+  "aliceInbound": "mailtrial-alice-894d3eef@inbound-mailtrap.io",
+  "send": 200,
+  "aliceHasReply": true,
+  "threadMessages": [
+   "out:Q3 report",
+   "in:Re: Q3 report"
+  ],
+  "aliceListRowsForThread": 1
+ },
+ "5": {
+  "prefillSubject": "Fwd: Q3 report",
+  "prefillAttachments": [
+   "report-q3.pdf"
+  ],
+  "send": 200,
+  "carolHas": true,
+  "carolHasAttachment": false
+ },
+ "6": {
+  "star": 200,
+  "starred": [
+   "Re: Q3 report"
+  ],
+  "searchBodyInbox": [
+   "Re: Q3 report"
+  ],
+  "searchAttachmentInbox": [],
+  "searchAttachmentSent": [],
+  "label": [
+   201,
+   400
+  ],
+  "labelsOnMessage": [],
+  "trashed": true,
+  "restoredToInbox": true
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "2": {
+  "alice": {
+   "role": "admin",
+   "inbound": "mailtrial-alice-94b62fe8@inbound-mailtrap.io",
+   "email": "alice@mailtrial.local"
+  },
+  "bob": {
+   "role": "user",
+   "inbound": "mailtrial-bob-b6ffc9fc@inbound-mailtrap.io",
+   "email": "bob@mailtrial.local"
+  },
+  "adminLinkA": 1,
+  "adminLinkB": 0
+ },
+ "3": {
+  "sendError": "",
+  "bobRowLiveMs": 2077,
+  "bobTitle": "(1) MailTrial"
+ },
+ "7": {
+  "suggestions": [
+   "mailtrial-bob-b6ffc9fc@inbound-mailtrap.io <mailtrial-bob-b6ffc9fc@inbound-mailtrap.io>",
+   "mailtrial-bob-b6ffc9fc@inbound-mailtrap.io <mailtrial-bob-b6ffc9fc@inbound-mailtrap.io>",
+   "mailtrial-bob-b6ffc9fc@inbound-mailtrap.io <mailtrial-bob-b6ffc9fc@inbound-mailtrap.io>"
+  ]
+ },
+ "8": {
+  "first25": [
+   200
+  ],
+  "sendsUi26Error": "Daily send limit reached: 25/25 used. [compose still open]",
+  "adminCapAfter": 30,
+  "sendAfterRaise": " [compose still open]",
+  "quotaText": "25 of 25 sends left today"
+ },
+ "3-compose-ui": {
+  "textarea": 1,
+  "contentEditable": 0,
+  "fileInputs": 0,
+  "toolbarButtons": [
+   "✕",
+   "Send",
+   "Cancel"
+  ]
+ },
+ "3-api-attachment": {
+  "status": 200,
+  "body": {
+   "ok": true,
+   "messageId": "e4eadce0-f4df-400d-bf86-d03b5c469f6f"
+  },
+  "bobRow": 1,
+  "clip": 0
+ },
+ "3-error": "locator.waitFor: Timeout 10000ms exceeded.",
+ "4-error": "locator.click: Timeout 30000ms exceeded.",
+ "5-error": "locator.click: Timeout 30000ms exceeded.",
+ "6-error": "locator.click: Timeout 30000ms exceeded.",
+ "9-error": "locator.waitFor: Timeout 10000ms exceeded.",
+ "10-error": "locator.click: Timeout 30000ms exceeded."
+}

@@ -1,0 +1,13 @@
+{
+ "first25": [
+  200
+ ],
+ "refusal": "Daily send limit reached: 25/25 used.",
+ "capAfterAdmin": 30,
+ "composeOpenAfterResend": 0,
+ "errorAfterResend": "",
+ "cap26SentStatuses": [
+  "sent"
+ ],
+ "quotaLine": "26 of 30 sends left today"
+}

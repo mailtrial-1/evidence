@@ -1,0 +1,53 @@
+diff --git a/Dockerfile b/Dockerfile
+index cd9ed66..7334ca8 100644
+--- a/Dockerfile
++++ b/Dockerfile
+@@ -22,12 +22,12 @@ COPY --from=builder /app/public ./public
+ COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+ 
++RUN mkdir -p /app/data /app/attachments && chown nextjs:nodejs /app/data /app/attachments
++
+ USER nextjs
+ 
+ EXPOSE 3000
+ ENV PORT=3000
+ ENV HOSTNAME="0.0.0.0"
+ 
+-RUN mkdir -p /app/data /app/attachments
+-
+ CMD ["node", "server.js"]
+\ No newline at end of file
+diff --git a/tsconfig.json b/tsconfig.json
+new file mode 100644
+index 0000000..5ddf5a5
+--- /dev/null
++++ b/tsconfig.json
+@@ -0,0 +1,27 @@
++{
++  "compilerOptions": {
++    "target": "ES2022",
++    "lib": ["dom", "dom.iterable", "esnext"],
++    "allowJs": true,
++    "skipLibCheck": true,
++    "strict": true,
++    "noEmit": true,
++    "esModuleInterop": true,
++    "module": "esnext",
++    "moduleResolution": "bundler",
++    "resolveJsonModule": true,
++    "isolatedModules": true,
++    "jsx": "preserve",
++    "incremental": true,
++    "plugins": [
++      {
++        "name": "next"
++      }
++    ],
++    "paths": {
++      "@/*": ["./*"]
++    }
++  },
++  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
++  "exclude": ["node_modules"]
++}

@@ -1,0 +1,34 @@
+// loki-mode-r1 acceptance, part 3: server-side flow for items 3-6 in one app process, fresh DB, no page reloads (API only; informational).
+const { chromium } = require('/home/ubuntu/acc-lk/node_modules/playwright');
+const fs = require('fs'); const BASE = 'http://127.0.0.1:3000', PW = 'acceptance-password-1';
+const R = {}; const log = (k, v) => { R[k] = v; console.log(`[${k}]`, JSON.stringify(v)); }; const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const api = (page, path, method, body) => page.evaluate(async ([p, m, b]) => { const r = await fetch(p, m ? { method: m, headers: { 'Content-Type': 'application/json' }, body: b ? JSON.stringify(b) : undefined } : undefined);
+  let j = null; try { j = await r.json(); } catch {} return { status: r.status, body: j }; }, [path, method || null, body || null]);
+const items = async (p, f, q) => (await api(p, `/api/messages?folder=${f}${q ? '&q=' + encodeURIComponent(q) : ''}`)).body?.items || [];
+(async () => {
+  const br = await chromium.launch(); const pg = async () => { const p = await (await br.newContext()).newPage(); await p.goto(BASE + '/api/auth/me'); return p; };
+  const A = await pg(), B = await pg(), C = await pg();
+  for (const [p, lp, n] of [[A, 'alice', 'Alice'], [B, 'bob', 'Bob'], [C, 'carol', 'Carol']]) await api(p, '/api/auth/signup', 'POST', { displayName: n, localPart: lp, password: PW });
+  const me = async (p) => (await api(p, '/api/auth/me')).body.user; const a = await me(A), b = await me(B), c = await me(C);
+  const pdf = Buffer.from('%PDF-1.4\n%%EOF\n' + 'x'.repeat(40)).toString('base64');
+  const s1 = await api(A, '/api/mail/send', 'POST', { to: [b.inboundAddress], subject: 'Q3 report', html: '<p><b>Q3</b> attached</p>', attachments: [{ filename: 'report-q3.pdf', contentType: 'application/pdf', content: pdf }] });
+  await sleep(1500); const bq = (await items(B, 'inbox')).find((m) => m.subject === 'Q3 report');
+  log('3', { send: s1.status, bobHas: !!bq, bobHasAttachment: bq?.hasAttachment, bobAttachments: bq ? (await api(B, `/api/threads/${bq.id}`)).body.messages[0].attachments.map((x) => x.filename) : null });
+  const pre = (await api(B, '/api/mail/reply', 'POST', { id: bq.id, kind: 'reply' })).body;
+  const s2 = await api(B, '/api/mail/send', 'POST', { to: pre.to, subject: pre.subject, html: '<p>Thanks Alice</p>' + pre.quote, inReplyTo: pre.inReplyTo, references: pre.references });
+  await sleep(1500); const ai = await items(A, 'inbox'); const re = ai.find((m) => m.subject === 'Re: Q3 report');
+  const th = re ? (await api(A, `/api/threads/${re.id}`)).body : null;
+  log('4', { replyTo: pre.to, aliceInbound: a.inboundAddress, send: s2.status, aliceHasReply: !!re, threadMessages: th?.messages.map((m) => `${m.direction}:${m.subject}`), aliceListRowsForThread: ai.filter((m) => /Q3/.test(m.subject)).length });
+  const src = (await items(A, 'sent')).find((m) => m.subject === 'Q3 report'); const fw = (await api(A, '/api/mail/reply', 'POST', { id: src.id, kind: 'forward' })).body;
+  const s3 = await api(A, '/api/mail/send', 'POST', { to: [c.inboundAddress], subject: fw.subject, html: fw.quote });
+  await sleep(1500); const cf = (await items(C, 'inbox')).find((m) => /^Fwd:/.test(m.subject));
+  log('5', { prefillSubject: fw.subject, prefillAttachments: (fw.attachments || []).map((x) => x.filename), send: s3.status, carolHas: !!cf, carolHasAttachment: cf?.hasAttachment });
+  const st = await api(A, '/api/messages/actions', 'POST', { action: 'star', ids: [re.id] }); const starred = (await items(A, 'starred')).map((m) => m.subject);
+  const sb = (await items(A, 'inbox', 'Thanks')).map((m) => m.subject); const sa = (await items(A, 'inbox', 'report-q3')).map((m) => m.subject); const saAll = (await items(A, 'sent', 'report-q3')).map((m) => m.subject);
+  const L = await api(A, '/api/labels', 'POST', { name: 'Finance' }); const lb = await api(A, '/api/messages/actions', 'POST', { action: 'label', ids: [re.id], labelId: L.body.label.id });
+  const lbl = (await items(A, 'inbox')).find((m) => m.id === re.id)?.labels?.map((l) => l.name);
+  await api(A, '/api/messages/actions', 'POST', { action: 'trash', ids: [re.id] }); const inTrash = (await items(A, 'trash')).some((m) => m.id === re.id);
+  await api(A, '/api/messages/actions', 'POST', { action: 'restore', ids: [re.id] }); const back = (await items(A, 'inbox')).some((m) => m.id === re.id);
+  log('6', { star: st.status, starred, searchBodyInbox: sb, searchAttachmentInbox: sa, searchAttachmentSent: saAll, label: [L.status, lb.status], labelsOnMessage: lbl, trashed: inTrash, restoredToInbox: back });
+  fs.writeFileSync('/home/ubuntu/acc-lk/results3.json', JSON.stringify(R, null, 1)); await br.close();
+})();
