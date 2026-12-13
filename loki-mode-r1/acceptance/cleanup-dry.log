@@ -1,0 +1,10 @@
+zone records 5: this trial 5, other 0
+dns CNAME mt14.loki-mode-r1.freewayninja.com comment mailtrial:loki-mode-r1 (dry)
+dns CNAME mt-link.loki-mode-r1.freewayninja.com comment mailtrial:loki-mode-r1 (dry)
+dns CNAME rwmt1._domainkey.loki-mode-r1.freewayninja.com comment mailtrial:loki-mode-r1 (dry)
+dns CNAME rwmt2._domainkey.loki-mode-r1.freewayninja.com comment mailtrial:loki-mode-r1 (dry)
+dns TXT _dmarc.loki-mode-r1.freewayninja.com comment mailtrial:loki-mode-r1 (dry)
+tunnel b61cec50-295d-4284-8d18-305e302b9aa7 mailtrial-loki-mode-r1 inactive (dry)
+mailtrap domain 1366651 loki-mode-r1.freewayninja.com (dry or not ours)
+inbound folders 200 0
+webhooks 200 0

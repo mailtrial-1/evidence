@@ -1,0 +1,45 @@
+import { createHmac, timingSafeEqual } from "crypto";
+import { ingestMessage } from "@/lib/ingest";
+import { eq } from "drizzle-orm";
+import { initDb, schema } from "@/lib/db";
+import { extractEmail } from "@/lib/util";
+import { NextResponse } from "next/server";
+
+function verifySignature(body: string, signature: string | null, secret: string): boolean {
+  if (!signature) return false;
+  const expected = createHmac("sha256", secret).update(body).digest("hex");
+  const a = Buffer.from(signature.toLowerCase());
+  const b = Buffer.from(expected);
+  if (a.length !== b.length) return false;
+  return timingSafeEqual(a, b);
+}
+
+export async function POST(req: Request) {
+  const secret = process.env.MAILTRAP_WEBHOOK_SECRET || "";
+  if (secret) {
+    const raw = await req.clone().text();
+    const signature = req.headers.get("mailtrap-signature");
+    if (!verifySignature(raw, signature, secret)) {
+      return NextResponse.json({ error: "invalid signature" }, { status: 401 });
+    }
+  }
+
+  const payload = await req.json().catch(() => null);
+  if (!payload || !payload.inbox_id) {
+    return NextResponse.json({ error: "bad payload" }, { status: 400 });
+  }
+
+  enqueueIngest(payload);
+  return NextResponse.json({ ok: true }, { status: 202 });
+}
+
+let queue: Array<() => Promise<void>> = [];
+let processing = false;
+
+function enqueueIngest(payload: any) {
+  queue.push(() => processPayload(payload));
+0
+sig[] -> 400
+sig[Mailtrap-Signature: bad] -> 400
+sig[X-Mailtrap-Signature: bad] -> 400
+{"ok":true} -> 202

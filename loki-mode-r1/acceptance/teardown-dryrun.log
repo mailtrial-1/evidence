@@ -1,0 +1,13 @@
+6:const manifestPath = `provision/${slug}.json`;
+8:const dryRun = process.argv.includes("--dry-run");
+55:  if (!fs.existsSync(manifestPath)) {
+56:    console.error(`No manifest at ${manifestPath}`);
+57:    process.exit(1);
+59:  const manifest: Manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+== teardown dry-run 04:51:43Z
+
+> mailtrial@0.1.0 teardown
+> tsx scripts/teardown.ts --dry-run
+
+No manifest at provision/loki-mode-r1.json
+exit=1

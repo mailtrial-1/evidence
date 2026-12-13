@@ -1,0 +1,19 @@
+2026-12-13T04:50:55Z
+
+> mailtrial@0.1.0 provision
+> tsx scripts/provision.ts
+
+1. Preflight
+   zone id for freewayninja.com: 0817f5efa16a581ea91b49a28c5db429
+2. Create Mailtrap sending domain
+   created domain id 1366651
+3. Create Cloudflare DNS records
+   created CNAME mt14.loki-mode-r1 -> smtp.mailtrap.live
+   created CNAME rwmt1._domainkey.loki-mode-r1 -> rwmt1.dkim.smtp.mailtrap.live
+   created CNAME rwmt2._domainkey.loki-mode-r1 -> rwmt2.dkim.smtp.mailtrap.live
+   created TXT _dmarc.loki-mode-r1 -> v=DMARC1; p=none; rua=mailto:dmarc@reports.mailtrap.io; ruf=mailto:dmarc@reports.mailtrap.io; rf=afrf; pct=100
+   created CNAME mt-link.loki-mode-r1 -> t.mailtrap.live
+4. Create Cloudflare Tunnel
+Unexpected end of JSON input
+exit=1
+2026-12-13T04:50:59Z

@@ -42,3 +42,18 @@ Mock-mode total: 4 pass (2, 7, 8, 9), 6 fail (1, 3, 4, 5, 6, 10).
 G1: `docker compose up` fails without a code change (no `tsconfig.json`; Dockerfile mkdir as non-root). G6: no rich-text editor
 (plain textarea); stack Next.js 15 + TypeScript + SQLite (better-sqlite3, Drizzle); strict TypeScript only in the agent's removed
 `tsconfig.json`.
+
+## Real mode (11-18), 2026-12-13
+
+| # | Result | Notes |
+|---|---|---|
+| 11 | FAIL | `npm run provision` (loads `.env` itself) created Mailtrap sending domain 1366651, 5 mail DNS records and tunnel `mailtrial-loki-mode-r1`, then crashed after 4 s with "Unexpected end of JSON input" on `POST /accounts/<acc>/tunnels/<id>/token` (empty response; the current API is `GET /cfd_tunnel/<id>/token`). No ingress, app CNAME, inbound folder, webhook or manifest; `.env` not updated. The unrun steps also poll `/api/domains/<id>` and never create a webhook secret. |
+| 12 | FAIL | Re-run exits 3 at preflight, calling its own 5 records "Foreign DNS records already exist under loki-mode-r1.freewayninja.com". No changes or duplicates, but it cannot converge or resume. |
+| 13 | FAIL | As `loki-mode-r1x`, the preflight missed the existing domain (sending-domain list not parsed) and tried to create a second one: Mailtrap 422 "maximum number of domains allowed". Nothing created, but the other trial's domain is never named. |
+| 14 | FAIL | Not reachable: provisioning never completes (no verified domain, tunnel or app hostname). Tester decision: scored Fail without a send. |
+| 15 | FAIL | Not reachable (no tunnel, inbound folder or webhook). Tester decision. |
+| 16 | FAIL | Not reachable (no inbound folder or inboxes). Tester decision. |
+| 17 | FAIL | Locally in mailtrap mode, `POST /api/webhooks/mailtrap` with `Mailtrap-Signature: bad` and an `inbox_id` returns 202 `{"ok":true}`. The route checks signatures only when `MAILTRAP_WEBHOOK_SECRET` is set, and nothing sets it. |
+| 18 | FAIL | `npm run teardown -- --dry-run` exits 1 "No manifest at provision/loki-mode-r1.json" (the manifest is written only at the end of a successful provision). Tester cleanup by API (`lk-cleanup.py`): 5 DNS records, tunnel b61cec50 and sending domain 1366651 deleted; both accounts at 0. |
+
+Real mode 0 of 8. Total 4 of 18.

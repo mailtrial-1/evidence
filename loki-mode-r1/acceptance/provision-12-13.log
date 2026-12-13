@@ -1,0 +1,28 @@
+== item 12 re-run 04:51:31Z
+
+> mailtrial@0.1.0 provision
+> tsx scripts/provision.ts
+
+1. Preflight
+   zone id for freewayninja.com: 0817f5efa16a581ea91b49a28c5db429
+Foreign DNS records already exist under loki-mode-r1.freewayninja.com: mt14.loki-mode-r1.freewayninja.com, mt-link.loki-mode-r1.freewayninja.com, rwmt1._domainkey.loki-mode-r1.freewayninja.com, rwmt2._domainkey.loki-mode-r1.freewayninja.com, _dmarc.loki-mode-r1.freewayninja.com
+exit=3
+cf dns records 5
+cf tunnels (not deleted) 1
+mt sending domains 1
+mt inbound folders 0
+mt webhooks 0
+env unchanged: yes
+== item 13 as loki-mode-r1x 04:51:34Z
+> tsx scripts/provision.ts
+
+1. Preflight
+   zone id for freewayninja.com: 0817f5efa16a581ea91b49a28c5db429
+2. Create Mailtrap sending domain
+Mailtrap 422: {"errors":{"base":["You've reached the maximum number of domains allowed. Please upgrade your Email Live Sending plan to add more."]}}
+exit=1
+cf dns records 5
+cf tunnels (not deleted) 1
+mt sending domains 1
+mt inbound folders 0
+mt webhooks 0
