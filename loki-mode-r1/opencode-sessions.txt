@@ -1,0 +1,9 @@
+Session ID                      Title                                                 Updated
+─────────────────────────────────────────────────────────────────────────────────────────────
+ses_d9295ee02ffeQlKzA8A86gqS06  Fix tsc module resolution and vitest failures         3:34 AM
+ses_d9297c80bffeWS4jPHpFk373f9  Implementing SPEC.md reply threading in lib/reply.ts  3:19 AM
+ses_d929901e3ffeu4rwbAyIGf4qCS  Build reply threading spec in lib/reply.ts            3:17 AM
+ses_d92ac672effem19UPIh3sTk4bX  Fixing e2e happy-path spec failure                    3:09 AM
+ses_d92bb5858ffeYakg19D5QZUbBL  Implementing SPEC.md: build and review                2:55 AM
+ses_d92cbf495ffecFS3wByLWOMrxT  Building the spec in SPEC.md                          2:39 AM
+ses_d92ccdbaeffeXtdECLg3dTamX3  Loki project model discovery for mailtrial repo       2:20 AM

@@ -1,0 +1,5 @@
+Not included (raw, kept on the host only, mode 600): loki-raw.tar.gz = opencode data directory (opencode.db holds the
+02:22:29Z `cat .env` tool output with the Cloudflare and Mailtrap tokens), ~/.loki (receipt signing key), the repo's .loki/
+(run 1 implement log also holds those values), tmux scrollback and ~/loki-run.log. The copy of
+loki-runs/iteration-e10-20261213T021954Z-26e4-impl.log here has the four values replaced with <redacted:NAME>.
+sha256 of the raw archive: see archives.sha256 on the host. G4 scan of this folder's archive after redaction: 0 hits (g4-scan.txt).

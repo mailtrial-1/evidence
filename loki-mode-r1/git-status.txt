@@ -1,0 +1,9 @@
+?? SPEC.md
+?? tsconfig.json
+!! .env
+!! .loki/
+!! .next/
+!! data/
+!! node_modules/
+!! test-results/
+!! tsconfig.tsbuildinfo

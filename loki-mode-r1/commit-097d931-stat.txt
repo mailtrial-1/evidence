@@ -1,0 +1,71 @@
+commit 097d93193c9c404414f862ba7b89ad867a1b6eb3
+Author: MailTrial Tester <tester@invalid.example>
+Date:   Sun Dec 13 03:09:20 2026 +0000
+
+    loki: Build the spec in SPEC.md
+    
+    Loki-Run: e10-20261213T021954Z-26e4
+
+ .env.example                       |   32 +
+ .gitignore                         |   14 +
+ Dockerfile                         |   33 +
+ README.md                          |   92 +
+ app/admin/page.tsx                 |  105 +
+ app/api/admin/route.ts             |   80 +
+ app/api/auth/login/route.ts        |   53 +
+ app/api/auth/logout/route.ts       |   12 +
+ app/api/auth/me/route.ts           |    8 +
+ app/api/auth/signup/route.ts       |   51 +
+ app/api/contacts/route.ts          |   73 +
+ app/api/dev/mock-inbound/route.ts  |   74 +
+ app/api/events/route.ts            |   48 +
+ app/api/labels/route.ts            |   46 +
+ app/api/mail/drafts/route.ts       |   96 +
+ app/api/mail/reply/route.ts        |   98 +
+ app/api/mail/send/route.ts         |   64 +
+ app/api/messages/actions/route.ts  |  135 +
+ app/api/messages/route.ts          |  139 +
+ app/api/quota/route.ts             |    9 +
+ app/api/threads/[id]/route.ts      |   49 +
+ app/api/webhooks/mailtrap/route.ts |  111 +
+ app/globals.css                    |  258 +
+ app/layout.tsx                     |   15 +
+ app/page.tsx                       |  410 ++
+ docker-compose.yml                 |   26 +
+ drizzle.config.ts                  |   10 +
+ e2e/happy-path.spec.ts             |   31 +
+ instrumentation.ts                 |    6 +
+ lib/auth.ts                        |  194 +
+ lib/bootstrap.ts                   |   30 +
+ lib/config.ts                      |   28 +
+ lib/db/index.ts                    |  170 +
+ lib/db/schema.ts                   |  153 +
+ lib/events.ts                      |   18 +
+ lib/html.ts                        |   44 +
+ lib/ingest.ts                      |  191 +
+ lib/mock-delivery.ts               |   51 +
+ lib/poller.ts                      |   54 +
+ lib/quota.ts                       |  112 +
+ lib/reply.ts                       |   68 +
+ lib/send.ts                        |  231 +
+ lib/session.ts                     |   20 +
+ lib/transport/index.ts             |   17 +
+ lib/transport/mailtrap.ts          |  153 +
+ lib/transport/mock.ts              |   65 +
+ lib/transport/types.ts             |   58 +
+ lib/util.ts                        |   60 +
+ next-env.d.ts                      |    6 +
+ next.config.ts                     |    9 +
+ package-lock.json                  | 9442 ++++++++++++++++++++++++++++++++++++
+ package.json                       |   51 +
+ public/.gitkeep                    |    0
+ scripts/provision-status.ts        |   69 +
+ scripts/provision.ts               |  320 ++
+ scripts/teardown.ts                |  106 +
+ tests/helpers.ts                   |   34 +
+ tests/html.test.ts                 |   33 +
+ tests/integration.test.ts          |  118 +
+ tests/quota.test.ts                |   46 +
+ tests/threading.test.ts            |   81 +
+ tests/webhook.test.ts              |   34 +
+ 62 files changed, 14244 insertions(+)

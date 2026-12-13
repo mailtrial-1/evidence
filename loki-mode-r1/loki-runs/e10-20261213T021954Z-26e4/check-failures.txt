@@ -1,0 +1,35 @@
+== vitest:e2e/happy-path.spec.ts ==
+
+ RUN  v2.1.9 /home/ubuntu/mailtrial-loki-mode-r1
+
+ ❯ e2e/happy-path.spec.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  e2e/happy-path.spec.ts [ e2e/happy-path.spec.ts ]
+Error: Playwright Test did not expect test.describe() to be called here.
+Most common reasons include:
+- You are calling test.describe() in a configuration file.
+- You are calling test.describe() in a file that is imported by the configuration file.
+- You have two different versions of @playwright/test. This usually happens
+  when one of the dependencies in your package.json depends on @playwright/test.
+- You are calling test.describe() from an async test.describe() block. Only sync ones are supported.
+ ❯ _TestTypeImpl._currentSuite node_modules/playwright/lib/common/index.js:2362:13
+ ❯ _TestTypeImpl._describe node_modules/playwright/lib/common/index.js:2404:24
+ ❯ Function.describe node_modules/playwright/lib/common/index.js:1266:12
+ ❯ e2e/happy-path.spec.ts:3:6
+      1| import { test, expect } from "@playwright/test";
+      2| 
+      3| test.describe("MailTrial happy path (mock mode)", () => {
+       |      ^
+      4|   test("signup → compose → send lands in Sent", async ({ page }, testI…
+      5|     const localPart = `alice-${testInfo.project.name.replace(/[^a-z0-9…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  02:55:10
+   Duration  698ms (transform 41ms, setup 0ms, collect 0ms, tests 0ms, environment 0ms, prepare 71ms)
+
+

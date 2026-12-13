@@ -1,0 +1,17 @@
+{
+  "revision": "0f5683eef6c9f9c04125762449d86349868883d3",
+  "baseline": {
+    "command": null,
+    "ran": false,
+    "exit_code": null,
+    "duration_s": null,
+    "cut_off": false,
+    "reason": "no test command discovered",
+    "attributable": false,
+    "failing_count": 0,
+    "failing_ids": [],
+    "flaky_ids": [],
+    "flaky_probe": null
+  },
+  "suites": []
+}

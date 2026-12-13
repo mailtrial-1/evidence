@@ -1,0 +1,46 @@
+{
+  "revision": "097d93193c9c404414f862ba7b89ad867a1b6eb3",
+  "baseline": {
+    "command": "npm run test:e2e",
+    "ran": true,
+    "exit_code": 1,
+    "duration_s": 1.9,
+    "cut_off": false,
+    "reason": "failing test ids not parseable, failures cannot be attributed",
+    "attributable": false,
+    "failing_count": 0,
+    "failing_ids": [],
+    "flaky_ids": [],
+    "flaky_probe": "done"
+  },
+  "suites": [
+    {
+      "name": "full suite: vitest",
+      "command": "npx vitest run",
+      "ran": true,
+      "exit_code": 1,
+      "duration_s": 4.1,
+      "cut_off": false,
+      "reason": "failing test ids not parseable, failures cannot be attributed",
+      "attributable": false,
+      "failing_count": 0,
+      "failing_ids": [],
+      "flaky_ids": [],
+      "flaky_probe": "done"
+    },
+    {
+      "name": "full suite: npm",
+      "command": "npm test --silent",
+      "ran": true,
+      "exit_code": 1,
+      "duration_s": 3.9,
+      "cut_off": false,
+      "reason": "failing test ids not parseable, failures cannot be attributed",
+      "attributable": false,
+      "failing_count": 0,
+      "failing_ids": [],
+      "flaky_ids": [],
+      "flaky_probe": "done"
+    }
+  ]
+}

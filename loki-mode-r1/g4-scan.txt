@@ -1,0 +1,17 @@
+secret CLOUDFLARE_ACCOUNT_ID length 32
+secret CLOUDFLARE_API_TOKEN length 53
+secret FORGEJO_TOKEN length 40
+secret MAILTRAP_ACCOUNT_ID length 7
+secret MAILTRAP_API_TOKEN length 32
+secret OPENROUTER_KEY length 73
+evidence-loki-mode-r1.tar.gz files 251 hits 0
+loki-raw.tar.gz files 240 hits 8
+  HIT CLOUDFLARE_API_TOKEN in .local/share/opencode/opencode.db
+  HIT CLOUDFLARE_ACCOUNT_ID in .local/share/opencode/opencode.db
+  HIT MAILTRAP_API_TOKEN in .local/share/opencode/opencode.db
+  HIT MAILTRAP_ACCOUNT_ID in .local/share/opencode/opencode.db
+  HIT CLOUDFLARE_API_TOKEN in mailtrial-loki-mode-r1/.loki/iteration-e10-20261213T021954Z-26e4-impl.log
+  HIT CLOUDFLARE_ACCOUNT_ID in mailtrial-loki-mode-r1/.loki/iteration-e10-20261213T021954Z-26e4-impl.log
+  HIT MAILTRAP_API_TOKEN in mailtrial-loki-mode-r1/.loki/iteration-e10-20261213T021954Z-26e4-impl.log
+  HIT MAILTRAP_ACCOUNT_ID in mailtrial-loki-mode-r1/.loki/iteration-e10-20261213T021954Z-26e4-impl.log
+git objects scanned 105 hits 0

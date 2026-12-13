@@ -1,0 +1,11 @@
+commit b3162b0bc58480d9ad53aab4d7da269473ccd475
+Author: MailTrial Tester <tester@invalid.example>
+Date:   Sun Dec 13 03:34:21 2026 +0000
+
+    loki: Build the spec in SPEC.md
+    
+    Loki-Run: e10-20261213T031622Z-c1ae
+
+ lib/reply.ts            |  5 +++--
+ tests/threading.test.ts | 29 +++++++++++++++++++++++++++++
+ 2 files changed, 32 insertions(+), 2 deletions(-)

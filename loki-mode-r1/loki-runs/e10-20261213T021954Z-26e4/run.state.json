@@ -1,0 +1,1 @@
+{"schema":"loki.run.state/1","run_id":"e10-20261213T021954Z-26e4","state":"closed","tampered":false,"receipt_sha256":"bfdc38216410f48880ac52750c0296dde6e6a18fb9687129feeb06913af83edd","outcome":"FAILED","signed":{"kid":"iziDWhECKDWH-dWjJwRwn4IAhXutuFKUSUIVOkkbg8Y","sig":"4hV64yg1QlkoFileHPGkdrjA0SyUnlVK4HJzUjCroOcLjFT1wwRdepY3vdgslTROE8_QWN42uVilxO8akKmSAg"}}

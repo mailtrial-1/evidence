@@ -1,0 +1,4 @@
+loki Loki Mode v11.229.0
+opencode 1.19.6
+node v22.23.5
+6.8.0-147-generic

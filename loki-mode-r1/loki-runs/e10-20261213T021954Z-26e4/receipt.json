@@ -1,0 +1,1357 @@
+{
+  "schema": "loki.v10.receipt/1",
+  "run_id": "e10-20261213T021954Z-26e4",
+  "task": {
+    "source": "text",
+    "sha256": "e881975cd4e7fff3a5918886336870cc80b3306344e18092a4e37fc1fe396cbd"
+  },
+  "repo": "https://git.robertprince.net/mailtrial/mailtrial-loki-mode-r1.git",
+  "base_sha": "0f5683eef6c9f9c04125762449d86349868883d3",
+  "head_sha": "097d93193c9c404414f862ba7b89ad867a1b6eb3",
+  "tree": "9e992bbcc275295003fbf56cfac28c66637e2980",
+  "diff_sha256": "33d9562f9639c5825293a7a20c4f16b6eb0a74a8c3576f45c0f6ec9aea9b1991",
+  "wall": {
+    "files": [],
+    "passed": null
+  },
+  "checks": [
+    {
+      "name": "vitest:e2e/happy-path.spec.ts",
+      "cmd": "npx --no-install vitest run e2e/happy-path.spec.ts",
+      "result": "fail",
+      "duration_s": 2.777,
+      "provenance": "agent_authored"
+    },
+    {
+      "name": "vitest:tests/html.test.ts",
+      "cmd": "npx --no-install vitest run tests/html.test.ts",
+      "result": "pass",
+      "duration_s": 0.6596666666666667,
+      "provenance": "agent_authored",
+      "n": 5
+    },
+    {
+      "name": "vitest:tests/integration.test.ts",
+      "cmd": "npx --no-install vitest run tests/integration.test.ts",
+      "result": "pass",
+      "duration_s": 0.6596666666666667,
+      "provenance": "agent_authored",
+      "n": 4
+    },
+    {
+      "name": "vitest:tests/quota.test.ts",
+      "cmd": "npx --no-install vitest run tests/quota.test.ts",
+      "result": "pass",
+      "duration_s": 0.6596666666666667,
+      "provenance": "agent_authored",
+      "n": 2
+    },
+    {
+      "name": "vitest:tests/threading.test.ts",
+      "cmd": "npx --no-install vitest run tests/threading.test.ts",
+      "result": "pass",
+      "duration_s": 0.6596666666666667,
+      "provenance": "agent_authored",
+      "n": 9
+    },
+    {
+      "name": "vitest:tests/webhook.test.ts",
+      "cmd": "npx --no-install vitest run tests/webhook.test.ts",
+      "result": "pass",
+      "duration_s": 0.6596666666666667,
+      "provenance": "agent_authored",
+      "n": 4
+    },
+    {
+      "name": "full suite: vitest",
+      "cmd": "npx vitest run",
+      "result": "fail",
+      "duration_s": 3.955,
+      "provenance": "exogenous"
+    },
+    {
+      "name": "full suite: npm",
+      "cmd": "npm test --silent",
+      "result": "fail",
+      "duration_s": 3.751,
+      "provenance": "exogenous"
+    },
+    {
+      "name": "security scan",
+      "cmd": "secret-scan.sh + secure-scan.py",
+      "result": "fail",
+      "duration_s": 2.255,
+      "provenance": "exogenous",
+      "secret_matches": [
+        ".env.example (file name looks like a secret file)"
+      ],
+      "reason": "secret match: .env.example (file name looks like a secret file)"
+    }
+  ],
+  "not_proven": [
+    "one reviewer",
+    "conflict claimed by the session and not measured by Loki, so it labels nothing: making the named 'vitest'/'npm test' checks pass persists only if 'vitest.config.ts'/'playwright.config.ts' survive, but they are test-runner config the fence deletes from this run (previous run's 'config_fence.restored' for 'vitest.config.ts'); and failure 1 ('npx --no-install vitest run e2e/happy-path.spec.ts') mis-runs a Playwright spec through Vitest (e2e/happy-path.spec.ts:3), which no code c",
+    "conflict claimed by the session; these failing checks label the run FAILED, as they would with no claim: vitest:e2e/happy-path.spec.ts, full suite: vitest, full suite: npm, security scan",
+    "test configuration changed: package.json",
+    "test configuration changed: .next/standalone/package.json",
+    "ignore rules changed while the run was in progress: .gitignore was added or edited, so git may hide files the run created",
+    "ignored file created during the run, hidden from the diff and the receipt: .next/BUILD_ID, .next/app-build-manifest.json, .next/app-path-routes-manifest.json, .next/build-manifest.json, .next/cache/.previewinfo, .next/cache/.rscinfo, .next/cache/.tsbuildinfo, .next/cache/next-devtools-config.json, .next/cache/webpack/client-development/0.pack.gz, .next/cache/webpack/client-development/1.pack.gz, .next/cache/webpack/client-development/2.pack.gz, .next/cache/webpack/client-development/3.pack.gz, .next/cache/webpack/client-development/4.pack.gz, .next/cache/webpack/client-development/5.pack.gz, .next/cache/webpack/client-development/index.pack.gz, .next/cache/webpack/client-development/index.pack.gz.old, .next/cache/webpack/client-production/0.pack, .next/cache/webpack/client-production/1.pack, .next/cache/webpack/client-production/2.pack, .next/cache/webpack/client-production/index.pack (+26142 more)",
+    "full suite: vitest (`npx vitest run`) not measured on base (its dependency directories link into this checkout, a dependency manifest changed, or the environment changed since intake), so its failures cannot be compared",
+    "full suite: npm (`npm test --silent`) not measured on base (its dependency directories link into this checkout, a dependency manifest changed, or the environment changed since intake), so its failures cannot be compared",
+    "runner config changed: package.json (the run could mock the code under test)",
+    "Config fence restored changes to test, build, lint or type config or a lockfile the task did not ask for: playwright.config.ts, tsconfig.json, vitest.config.ts",
+    "scope not determined; all edits committed",
+    "not excused: full suite: vitest (`npx vitest run`): the baseline did not run this command",
+    "not excused: full suite: npm (`npm test --silent`): the baseline did not run this command",
+    "no passing check references a changed symbol and no Wall file ran: AdminUser, AdminData, AdminPage, load, update, Stat, GET, updateSchema, POST, loginSchema, signupSchema, contactSchema, DELETE, inboundSchema, handler, BusEvent, dynamic, start, cancel, labelSchema, draftSchema, schema_, sendSchema, actionSchema, verifySignature, queue, processing, enqueueIngest, drain, processPayload, fetchInboundMessage, toInboundMessage, metadata, RootLayout, User, MsgRow, Home, AuthFlow, submit, MailApp, openThread, doAction, logout, NavItem, ThreadView, toggle, HtmlBody, Compose, autocomplete, send, Field, split, appendAddress, fmtDate, register, SESSION_TTL_MS, LOGIN_WINDOW_MS, LOGIN_MAX_FAILURES, UserRecord, hashPassword, verifyPassword, createUser, provisionInbox, isFirstUser, toUser, createSession, getSessionUser, destroySession, loginFailures, loginFailLog, checkLoginRateLimit, recordLoginFailure, clearLoginFailures, findUserByLocalPart, getPasswordHashByLocalPart, getUserById, isSignupEnabled, setSignupEnabled, cookieName, initialized, ensureBootstrapped, env, envInt, mailTransportMode, mailFromDomain, defaultDailySendCap, ACCOUNT_DAILY_SEND_LIMIT, ACCOUNT_MONTHLY_LIMIT, INBOUND_POLL_SECONDS, dbPath, _db, createDb, migrate, getDb, initDb, closeDb, users, sessions, threads, messages, attachments, labels, messageLabels, contacts, usageEvents, syncState, appSettings, EventName, Bus, emitUser, bus, allowedSchemes, sanitizeHtmlBody, htmlToPlainText, stripHtmlShallow, IngestResult, ingestMessage, findThread, _attachments, setAttachmentUploader, uploadAttachments, upsertRecipientContacts, extractEmailAddr, attachmentUploader, OutboundPayload, deliverOutboundToLocalUsers, registerMockLocalDelivery, timer, startPoller, pollOnce, pollMailtrap, DAY_MS, startOfUtcDay, dayStartToday, monthStartToday, capForUser, sendsSince, QuotaStatus, quotaStatus, accountUsageToday, accountUsageMonth, recordSend, recordReceive, OriginalMessage, ReplyTarget, buildReplyTargets, buildReplyAllTargets, buildForwardTargets, quoteText, replySubject, forwardSubject, buildReplyReferences, dedupe, ComposeInput, SendError, SendOutcome, BLOCKED_EXTENSIONS, MAX_TOTAL_BYTES, MAX_FILES, validateAttachments, $, sendEmail, findThreadByRfcId, upsertRecentContact, getCurrentUser, sessionCookieOptions, _transport, getTransport, SmtpEnvelope, API_BASE, SEND_BASE, mailtrapFetch, retryable, sendWithRetry, backoff, sleep, MailtrapTransport, createInbox, findFolder, listMessages, getMessage, getAttachment, StoredMessage, MockTransport, registerInboxForUser, resolveUserIdByAddress, deliver, nextMessageId, mockTransport, SendRequest, AttachmentInput, SendResult, InboxInfo, InboundMessage, MailTransport, newId, normalizeSubject, subjectPrefix, now, makeToken, hmacSha256, constantTimeEqual, makeSnippet, parseAddressList, extractEmail, nextConfig, slug, manifestPath, CF_BASE, MT_BASE, cfToken, mtToken, mtAccountId, cf, mt, main, loadEnv, base, sendingDomain, appHostname, cfAccountId, Manifest, validSlug, findZoneId, listZoneRecords, listMailtrapSendingDomains, slugLocalLabel, appendEnv, dryRun, tmpDir, setupTestEnv, cleanupTestEnv",
+    "kill blocking not enforced",
+    "not pushed: the security scan matched a secret at .env.example (file name looks like a secret file); review it, then push by hand: git push -u origin loki/e10-20261213T021954Z-26e4",
+    "playwright e2e video and trace skipped: the run failed or timed out"
+  ],
+  "held_by": [
+    {
+      "kind": "check fails",
+      "detail": "vitest:e2e/happy-path.spec.ts"
+    },
+    {
+      "kind": "check fails",
+      "detail": "full suite: vitest"
+    },
+    {
+      "kind": "check fails",
+      "detail": "full suite: npm"
+    },
+    {
+      "kind": "check fails",
+      "detail": "security scan"
+    },
+    {
+      "kind": "verify not proven",
+      "detail": "test configuration changed: package.json"
+    },
+    {
+      "kind": "verify not proven",
+      "detail": "test configuration changed: .next/standalone/package.json"
+    },
+    {
+      "kind": "verify not proven",
+      "detail": "ignore rules changed while the run was in progress: .gitignore was added or edited, so git may hide files the run created"
+    },
+    {
+      "kind": "verify not proven",
+      "detail": "ignored file created during the run, hidden from the diff and the receipt: .next/BUILD_ID, .next/app-build-manifest.json, .next/app-path-routes-manifest.json, .next/build-manifest.json, .next/cache/.previewinfo, .next/cache/.rscinfo, .next/cache/.tsbuildinfo, .next/cache/next-devtools-config.json, .next/cache/webpack/client-development/0.pack.gz, .next/cache/webpack/client-development/1.pack.gz, .next/cache/webpack/client-development/2.pack.gz, .next/cache/webpack/client-development/3.pack.gz, .next/cache/webpack/client-development/4.pack.gz, .next/cache/webpack/client-development/5.pack.gz, .next/cache/webpack/client-development/index.pack.gz, .next/cache/webpack/client-development/index.pack.gz.old, .next/cache/webpack/client-production/0.pack, .next/cache/webpack/client-production/1.pack, .next/cache/webpack/client-production/2.pack, .next/cache/webpack/client-production/index.pack (+26142 more)"
+    },
+    {
+      "kind": "verify not proven",
+      "detail": "full suite: vitest (`npx vitest run`) not measured on base (its dependency directories link into this checkout, a dependency manifest changed, or the environment changed since intake), so its failures cannot be compared"
+    },
+    {
+      "kind": "verify not proven",
+      "detail": "full suite: npm (`npm test --silent`) not measured on base (its dependency directories link into this checkout, a dependency manifest changed, or the environment changed since intake), so its failures cannot be compared"
+    },
+    {
+      "kind": "runner config",
+      "detail": "runner config changed: package.json (the run could mock the code under test)"
+    },
+    {
+      "kind": "no agent-independent proof",
+      "detail": "only agent-authored tests executed (no agent-independent proof)"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "AdminUser"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "AdminData"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "AdminPage"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "load"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "update"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "Stat"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "GET"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "updateSchema"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "POST"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "loginSchema"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "signupSchema"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "contactSchema"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "DELETE"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "inboundSchema"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "handler"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "BusEvent"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "dynamic"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "start"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "cancel"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "labelSchema"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "draftSchema"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "schema_"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "sendSchema"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "actionSchema"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "verifySignature"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "queue"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "processing"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "enqueueIngest"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "drain"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "processPayload"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "fetchInboundMessage"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "toInboundMessage"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "metadata"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "RootLayout"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "User"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "MsgRow"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "Home"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "AuthFlow"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "submit"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "MailApp"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "openThread"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "doAction"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "logout"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "NavItem"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "ThreadView"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "toggle"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "HtmlBody"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "Compose"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "autocomplete"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "send"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "Field"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "split"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "appendAddress"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "fmtDate"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "register"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "SESSION_TTL_MS"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "LOGIN_WINDOW_MS"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "LOGIN_MAX_FAILURES"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "UserRecord"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "hashPassword"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "verifyPassword"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "createUser"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "provisionInbox"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "isFirstUser"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "toUser"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "createSession"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "getSessionUser"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "destroySession"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "loginFailures"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "loginFailLog"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "checkLoginRateLimit"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "recordLoginFailure"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "clearLoginFailures"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "findUserByLocalPart"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "getPasswordHashByLocalPart"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "getUserById"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "isSignupEnabled"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "setSignupEnabled"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "cookieName"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "initialized"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "ensureBootstrapped"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "env"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "envInt"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "mailTransportMode"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "mailFromDomain"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "defaultDailySendCap"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "ACCOUNT_DAILY_SEND_LIMIT"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "ACCOUNT_MONTHLY_LIMIT"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "INBOUND_POLL_SECONDS"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "dbPath"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "_db"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "createDb"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "migrate"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "getDb"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "initDb"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "closeDb"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "users"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "sessions"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "threads"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "messages"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "attachments"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "labels"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "messageLabels"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "contacts"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "usageEvents"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "syncState"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "appSettings"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "EventName"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "Bus"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "emitUser"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "bus"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "allowedSchemes"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "sanitizeHtmlBody"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "htmlToPlainText"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "stripHtmlShallow"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "IngestResult"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "ingestMessage"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "findThread"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "_attachments"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "setAttachmentUploader"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "uploadAttachments"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "upsertRecipientContacts"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "extractEmailAddr"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "attachmentUploader"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "OutboundPayload"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "deliverOutboundToLocalUsers"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "registerMockLocalDelivery"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "timer"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "startPoller"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "pollOnce"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "pollMailtrap"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "DAY_MS"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "startOfUtcDay"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "dayStartToday"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "monthStartToday"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "capForUser"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "sendsSince"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "QuotaStatus"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "quotaStatus"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "accountUsageToday"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "accountUsageMonth"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "recordSend"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "recordReceive"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "OriginalMessage"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "ReplyTarget"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "buildReplyTargets"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "buildReplyAllTargets"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "buildForwardTargets"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "quoteText"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "replySubject"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "forwardSubject"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "buildReplyReferences"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "dedupe"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "ComposeInput"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "SendError"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "SendOutcome"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "BLOCKED_EXTENSIONS"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "MAX_TOTAL_BYTES"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "MAX_FILES"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "validateAttachments"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "$"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "sendEmail"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "findThreadByRfcId"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "upsertRecentContact"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "getCurrentUser"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "sessionCookieOptions"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "_transport"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "getTransport"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "SmtpEnvelope"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "API_BASE"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "SEND_BASE"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "mailtrapFetch"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "retryable"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "sendWithRetry"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "backoff"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "sleep"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "MailtrapTransport"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "createInbox"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "findFolder"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "listMessages"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "getMessage"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "getAttachment"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "StoredMessage"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "MockTransport"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "registerInboxForUser"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "resolveUserIdByAddress"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "deliver"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "nextMessageId"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "mockTransport"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "SendRequest"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "AttachmentInput"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "SendResult"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "InboxInfo"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "InboundMessage"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "MailTransport"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "newId"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "normalizeSubject"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "subjectPrefix"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "now"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "makeToken"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "hmacSha256"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "constantTimeEqual"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "makeSnippet"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "parseAddressList"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "extractEmail"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "nextConfig"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "slug"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "manifestPath"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "CF_BASE"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "MT_BASE"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "cfToken"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "mtToken"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "mtAccountId"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "cf"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "mt"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "main"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "loadEnv"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "base"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "sendingDomain"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "appHostname"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "cfAccountId"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "Manifest"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "validSlug"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "findZoneId"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "listZoneRecords"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "listMailtrapSendingDomains"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "slugLocalLabel"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "appendEnv"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "dryRun"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "tmpDir"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "setupTestEnv"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "cleanupTestEnv"
+    }
+  ],
+  "verified_by": {
+    "ran": [
+      "6 targeted test file(s)",
+      "full suite: vitest",
+      "full suite: npm",
+      "1 static check(s)"
+    ],
+    "proved_by": "none"
+  },
+  "failure_classes": {
+    "introduced": [
+      "vitest:e2e/happy-path.spec.ts",
+      "full suite: vitest",
+      "full suite: npm",
+      "security scan"
+    ],
+    "pre_existing": [],
+    "unknown": []
+  },
+  "verdict": "FAILED",
+  "spec_conflict_reason": "making the named 'vitest'/'npm test' checks pass persists only if 'vitest.config.ts'/'playwright.config.ts' survive, but they are test-runner config the fence deletes from this run (previous run's 'config_fence.restored' for 'vitest.config.ts'); and failure 1 ('npx --no-install vitest run e2e/happy-path.spec.ts') mis-runs a Playwright spec through Vitest (e2e/happy-path.spec.ts:3), which no code change can pass without abandoning the spec's Playwright-E2E requirement (SPEC.md:197), while failure...",
+  "evidence": [],
+  "cost": {
+    "usd": null,
+    "input_tokens": 6242,
+    "output_tokens": 116352,
+    "cache_read_tokens": 0,
+    "cache_creation_tokens": 0,
+    "tokens_scope": "main-loop",
+    "measured_sessions": 4,
+    "total_sessions": 5,
+    "partial_usd": 0.050615999999999994,
+    "children": {
+      "usd": null,
+      "partial_usd": 0,
+      "sessions": 1,
+      "measured": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "fix_rounds": [
+      {
+        "round": 1,
+        "fix_resume": "fresh",
+        "cache_read_tokens": 0
+      }
+    ]
+  },
+  "time": {
+    "wall_s": 2964.548,
+    "total_s": 2971.298,
+    "stages": {
+      "intake": 59.313,
+      "plan+wall": 0.029,
+      "implement": 2049.504,
+      "verify": 18.419,
+      "fix": 837.208,
+      "commit": 0.075,
+      "setup": 0.33,
+      "orchestration": 0.02,
+      "seal": 6.4
+    },
+    "stage_s": {
+      "intake": 59.313,
+      "wall": 0.025,
+      "plan": 0.029,
+      "implement": 2049.504,
+      "verify": 18.419,
+      "fix": 837.208,
+      "commit": 0.075
+    }
+  },
+  "provider": "opencode",
+  "model": "openrouter/deepseek/deepseek-v4-pro-0813",
+  "resumed": false,
+  "events_sha256": "365457c698050aa8b822e18dd2687c06293e0f89d31ea92b716f851f04091f25",
+  "evidence_screens": [
+    {
+      "path": "evidence/c9bea9790907/admin.png",
+      "sha256": "de0a9d9268492774acfc49c89556768e083d05174ecd1b50091fa3f341227a3d"
+    },
+    {
+      "path": "evidence/c9bea9790907/layout.png",
+      "sha256": "156e2496a31376acbd8fd5d645078be27b0a8c9c75cdc2a68566df1baa7ccab9"
+    },
+    {
+      "path": "evidence/c9bea9790907/index.png",
+      "sha256": "398cefeeada56ddfc93300504e6ffb6a7a02164cd9aa193d1adee3a700a52e03"
+    }
+  ],
+  "log_seal": true,
+  "toolchain": {
+    "bun": "1.4.2",
+    "node": "22.23.5",
+    "python3": "3.12.3",
+    "git": "2.43.0"
+  },
+  "loki_version": "11.229.0",
+  "cost_preview": {
+    "estimate": "NOT AVAILABLE (no project shape recorded for this repo)",
+    "actual": {
+      "usd": "NOT RECORDED",
+      "wall_s": 2971.298
+    }
+  },
+  "push_refused": {
+    "check": "security scan",
+    "matches": [
+      ".env.example (file name looks like a secret file)"
+    ],
+    "command": "git push -u origin loki/e10-20261213T021954Z-26e4"
+  },
+  "supply": {
+    "guard": "v2",
+    "warn_age_days": 7,
+    "fail_age_days": null,
+    "declared": 10,
+    "entries": [
+      {
+        "ecosystem": "npm",
+        "name": "next",
+        "version_spec": "^15.1.6",
+        "registry": "https://registry.npmjs.org",
+        "status": "ok",
+        "age_days": 5633
+      },
+      {
+        "ecosystem": "npm",
+        "name": "react",
+        "version_spec": "^19.0.0",
+        "registry": "https://registry.npmjs.org",
+        "status": "ok",
+        "age_days": 5526
+      },
+      {
+        "ecosystem": "npm",
+        "name": "react-dom",
+        "version_spec": "^19.0.0",
+        "registry": "https://registry.npmjs.org",
+        "status": "ok",
+        "age_days": 4603
+      },
+      {
+        "ecosystem": "npm",
+        "name": "drizzle-orm",
+        "version_spec": "^0.45.4",
+        "registry": "https://registry.npmjs.org",
+        "status": "ok",
+        "age_days": 1920
+      },
+      {
+        "ecosystem": "npm",
+        "name": "better-sqlite3",
+        "version_spec": "^11.7.0",
+        "registry": "https://registry.npmjs.org",
+        "status": "ok",
+        "age_days": 3748
+      },
+      {
+        "ecosystem": "npm",
+        "name": "bcryptjs",
+        "version_spec": "^2.4.3",
+        "registry": "https://registry.npmjs.org",
+        "status": "ok",
+        "age_days": 4973
+      },
+      {
+        "ecosystem": "npm",
+        "name": "sanitize-html",
+        "version_spec": "^2.14.0",
+        "registry": "https://registry.npmjs.org",
+        "status": "ok",
+        "age_days": 4841
+      },
+      {
+        "ecosystem": "npm",
+        "name": "html-to-text",
+        "version_spec": "^9.0.5",
+        "registry": "https://registry.npmjs.org",
+        "status": "ok",
+        "age_days": 5239
+      },
+      {
+        "ecosystem": "npm",
+        "name": "zod",
+        "version_spec": "^3.24.1",
+        "registry": "https://registry.npmjs.org",
+        "status": "ok",
+        "age_days": 2471
+      },
+      {
+        "ecosystem": "npm",
+        "name": "dotenv",
+        "version_spec": "^16.4.7",
+        "registry": "https://registry.npmjs.org",
+        "status": "ok",
+        "age_days": 4908
+      }
+    ]
+  },
+  "self_review": {
+    "mode": "on",
+    "turn": "e10-20261213T021954Z-26e4-impl-rv",
+    "items": [
+      {
+        "item": "release_note",
+        "status": "ok",
+        "detail": "the repo states no release-note rule"
+      },
+      {
+        "item": "stray_files",
+        "status": "justified",
+        "detail": "new files outside every directory the repo tracks: .env.example, .gitignore, Dockerfile, README.md, app/admin/page.tsx, app/api/admin/route.ts, app/api/auth/login/route.ts, app/api/auth/logout/route.ts; reviewer: flagged files (.env.example, .gitignore, Dockerfile, README.md, admin page/route, login/logout routes) are all spec-required (NFR-1/NFR-6/FR-3/FR-20/FR-21/FR-29), not scratch; removed generated test-r"
+      },
+      {
+        "item": "test",
+        "status": "ok",
+        "detail": "test changes: e2e/happy-path.spec.ts, tests/helpers.ts, tests/html.test.ts, tests/integration.test.ts, tests/quota.test.ts"
+      },
+      {
+        "item": "format",
+        "status": "ok",
+        "detail": "no formatter or style config"
+      },
+      {
+        "item": "scope",
+        "status": "ok",
+        "detail": "no edit outside the planned scope"
+      },
+      {
+        "item": "docs",
+        "status": "ok",
+        "detail": "no doc lists what the change extends without the new entry"
+      },
+      {
+        "item": "cases",
+        "status": "ok",
+        "detail": "every stated case has an added test, or the issue states none"
+      },
+      {
+        "item": "siblings",
+        "status": "ok",
+        "detail": "no other definition of a changed function"
+      }
+    ]
+  },
+  "seeded_corpus": {
+    "corpus_version": "d3baf5d82fb5084150130ca651720821c9b7f399b8f626c55ee8e57f22c746be",
+    "corpus_defects": 100,
+    "catch_rate": 1
+  },
+  "seal_accuracy": "Seal accuracy: not measured",
+  "context": {
+    "brief_files": 0,
+    "changed_files": 0,
+    "covered_files": 0,
+    "context_recall": null,
+    "context_precision": null,
+    "reads_before_first_edit": null
+  },
+  "not_applicable": [
+    "not selected by risk tier: app boot"
+  ],
+  "receipt_sha256": "bfdc38216410f48880ac52750c0296dde6e6a18fb9687129feeb06913af83edd",
+  "verification": {
+    "jwt": "eyJhbGciOiJFZERTQSIsImtpZCI6Iml6aURXaEVDS0RXSC1kV2pKd1J3bjRJQWhYdXR1RktVU1VJVk9ra2JnOFkiLCJ0eXAiOiJKV1QifQ.eyJpYXQiOjE3OTcxMzEzOTIsImpvYl9pZCI6ImUxMC0yMDI2MTIxM1QwMjE5NTRaLTI2ZTQiLCJyZWNlaXB0X3NoYTI1NiI6ImJmZGMzODIxNjQxMGY0ODg4MGFjNTI3NTBjMDI5NmRkZTZlNmExOGZiOTY4NzEyOWZlZWIwNjkxM2FmODNlZGQiLCJydW5faWQiOiJlMTAtMjAyNjEyMTNUMDIxOTU0Wi0yNmU0In0.sPOyYQcgzr94rG-RuMsoWFSVm1XmdrtzaunGTKG4CYXCp5MdhRLrKeezvCfZ40ipt9-JUYM2qz6cQsRd5OFKBQ",
+    "kid": "iziDWhECKDWH-dWjJwRwn4IAhXutuFKUSUIVOkkbg8Y"
+  }
+}

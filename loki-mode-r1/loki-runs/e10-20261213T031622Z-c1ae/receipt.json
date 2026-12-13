@@ -1,0 +1,254 @@
+{
+  "schema": "loki.v10.receipt/1",
+  "run_id": "e10-20261213T031622Z-c1ae",
+  "task": {
+    "source": "text",
+    "sha256": "e881975cd4e7fff3a5918886336870cc80b3306344e18092a4e37fc1fe396cbd"
+  },
+  "repo": "https://git.robertprince.net/mailtrial/mailtrial-loki-mode-r1.git",
+  "base_sha": "097d93193c9c404414f862ba7b89ad867a1b6eb3",
+  "head_sha": "b3162b0bc58480d9ad53aab4d7da269473ccd475",
+  "tree": "643c62af363f674df71266e28e7aac3fe1a99f23",
+  "diff_sha256": "01986d95ec26659f457dcbb5c8b3c4ce67de2256334c5928d27017322a3cea60",
+  "wall": {
+    "files": [],
+    "passed": null
+  },
+  "checks": [
+    {
+      "name": "vitest:tests/threading.test.ts",
+      "cmd": "npx --no-install vitest run tests/threading.test.ts",
+      "result": "pass",
+      "duration_s": 1.061,
+      "provenance": "agent_authored",
+      "n": 13
+    },
+    {
+      "name": "lint:tsc",
+      "cmd": "npx --no-install tsc --noEmit -p .",
+      "result": "fail",
+      "duration_s": 5.157,
+      "provenance": "exogenous"
+    },
+    {
+      "name": "full suite: vitest",
+      "cmd": "npx vitest run",
+      "result": "fail",
+      "duration_s": 3.96,
+      "provenance": "exogenous"
+    },
+    {
+      "name": "full suite: npm",
+      "cmd": "npm test --silent",
+      "result": "fail",
+      "duration_s": 3.725,
+      "provenance": "exogenous"
+    }
+  ],
+  "not_proven": [
+    "one reviewer",
+    "fix round 1 changed nothing for: npx --no-install tsc --noEmit -p . app/api/admin/route.ts(2,32): error TS2307: Cannot find module '@/lib/db' or its corresponding type declarations. app/api/admin/route.ts(3,32): error TS2307: Cannot ",
+    "fix round 1 changed nothing for: npx vitest run - You are calling test() from an async test.describe() block. Only sync ones are supported. ❯ _TestTypeImpl._currentSuite node_modules/playwright/lib/common/index.js:2362:13 ❯ _TestType",
+    "fix round 1 changed nothing for: npm test --silent (same output as failure 2)",
+    "Config fence restored changes to test, build, lint or type config or a lockfile the task did not ask for: tsconfig.json, vitest.config.ts",
+    "scope not determined; all edits committed",
+    "not excused: full suite: vitest (`npx vitest run`): the base run is not attributable (failing test ids not parseable, failures cannot be attributed); BASE-RED-SHAPE: exit base 1 head 1, shape differs",
+    "not excused: full suite: npm (`npm test --silent`): the base run is not attributable (failing test ids not parseable, failures cannot be attributed); BASE-RED-SHAPE: exit base 1 head 1, shape differs",
+    "no passing check references a changed symbol and no Wall file ran: buildReplyAllTargets",
+    "kill blocking not enforced",
+    "visual evidence skipped: no changed page files (set LOKI_VISUAL_EVIDENCE=1 for the API transcript)"
+  ],
+  "held_by": [
+    {
+      "kind": "check fails",
+      "detail": "lint:tsc"
+    },
+    {
+      "kind": "check fails",
+      "detail": "full suite: vitest"
+    },
+    {
+      "kind": "check fails",
+      "detail": "full suite: npm"
+    },
+    {
+      "kind": "verify not proven",
+      "detail": "fix round 1 changed nothing for: npx --no-install tsc --noEmit -p . app/api/admin/route.ts(2,32): error TS2307: Cannot find module '@/lib/db' or its corresponding type declarations. app/api/admin/route.ts(3,32): error TS2307: Cannot "
+    },
+    {
+      "kind": "verify not proven",
+      "detail": "fix round 1 changed nothing for: npx vitest run - You are calling test() from an async test.describe() block. Only sync ones are supported. ❯ _TestTypeImpl._currentSuite node_modules/playwright/lib/common/index.js:2362:13 ❯ _TestType"
+    },
+    {
+      "kind": "verify not proven",
+      "detail": "fix round 1 changed nothing for: npm test --silent (same output as failure 2)"
+    },
+    {
+      "kind": "no agent-independent proof",
+      "detail": "only agent-authored tests executed (no agent-independent proof)"
+    },
+    {
+      "kind": "changed symbol not referenced",
+      "detail": "buildReplyAllTargets"
+    }
+  ],
+  "verified_by": {
+    "ran": [
+      "1 targeted test file(s)",
+      "full suite: vitest",
+      "full suite: npm",
+      "1 static check(s)"
+    ],
+    "proved_by": "none"
+  },
+  "failure_classes": {
+    "introduced": [
+      "lint:tsc",
+      "full suite: vitest",
+      "full suite: npm"
+    ],
+    "pre_existing": [],
+    "unknown": []
+  },
+  "verdict": "FAILED",
+  "evidence": [],
+  "cost": {
+    "usd": null,
+    "input_tokens": 6523,
+    "output_tokens": 46475,
+    "cache_read_tokens": 0,
+    "cache_creation_tokens": 0,
+    "tokens_scope": "main-loop",
+    "measured_sessions": 3,
+    "total_sessions": 4,
+    "partial_usd": 0.021345000000000003,
+    "children": {
+      "usd": null,
+      "partial_usd": 0,
+      "sessions": 1,
+      "measured": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "fix_rounds": [
+      {
+        "round": 1,
+        "fix_resume": "fresh",
+        "cache_read_tokens": 0
+      }
+    ]
+  },
+  "time": {
+    "wall_s": 1077.625,
+    "total_s": 1078.077,
+    "stages": {
+      "intake": 10.334,
+      "plan+wall": 0.036,
+      "implement": 187.08,
+      "verify": 14.668,
+      "fix": 865.416,
+      "commit": 0.091,
+      "setup": 0.325,
+      "orchestration": 0.021,
+      "seal": 0.106
+    },
+    "stage_s": {
+      "intake": 10.334,
+      "wall": 0.031,
+      "plan": 0.036,
+      "implement": 187.08,
+      "verify": 14.668,
+      "fix": 865.416,
+      "commit": 0.091
+    }
+  },
+  "provider": "opencode",
+  "model": "openrouter/deepseek/deepseek-v4-pro-0813",
+  "resumed": false,
+  "events_sha256": "64f64306dbc97879298f89c73cbe2a686a40891f75e6a38c3521ae5def548cff",
+  "log_seal": true,
+  "toolchain": {
+    "bun": "1.4.2",
+    "node": "22.23.5",
+    "python3": "3.12.3",
+    "git": "2.43.0"
+  },
+  "loki_version": "11.229.0",
+  "cost_preview": {
+    "estimate": "NOT AVAILABLE (no project shape recorded for this repo)",
+    "actual": {
+      "usd": "NOT RECORDED",
+      "wall_s": 1078.077
+    }
+  },
+  "self_review": {
+    "mode": "on",
+    "turn": null,
+    "items": [
+      {
+        "item": "release_note",
+        "status": "ok",
+        "detail": "the repo states no release-note rule"
+      },
+      {
+        "item": "stray_files",
+        "status": "ok",
+        "detail": "no generated or stray file"
+      },
+      {
+        "item": "test",
+        "status": "ok",
+        "detail": "test changes: tests/threading.test.ts"
+      },
+      {
+        "item": "format",
+        "status": "ok",
+        "detail": "no formatter or style config"
+      },
+      {
+        "item": "scope",
+        "status": "ok",
+        "detail": "no edit outside the planned scope"
+      },
+      {
+        "item": "docs",
+        "status": "ok",
+        "detail": "no doc lists what the change extends without the new entry"
+      },
+      {
+        "item": "cases",
+        "status": "ok",
+        "detail": "every stated case has an added test, or the issue states none"
+      },
+      {
+        "item": "siblings",
+        "status": "ok",
+        "detail": "no other definition of a changed function"
+      }
+    ]
+  },
+  "seeded_corpus": {
+    "corpus_version": "d3baf5d82fb5084150130ca651720821c9b7f399b8f626c55ee8e57f22c746be",
+    "corpus_defects": 100,
+    "catch_rate": 1
+  },
+  "seal_accuracy": "Seal accuracy: not measured",
+  "context": {
+    "brief_files": 1,
+    "changed_files": 1,
+    "covered_files": 1,
+    "context_recall": 1,
+    "context_precision": 1,
+    "reads_before_first_edit": null
+  },
+  "not_applicable": [
+    "not selected by risk tier: app boot",
+    "not selected by risk tier: security scan",
+    "guide command ignored (contains a shell operator): `npm test            # unit + integration (Vitest, against MockTransport)` (README.md:60)"
+  ],
+  "receipt_sha256": "db8d2adc4d37e9f5b9c15d55eb0b940cf27e60c91331ee275aeccb303b8e3302",
+  "verification": {
+    "jwt": "eyJhbGciOiJFZERTQSIsImtpZCI6Iml6aURXaEVDS0RXSC1kV2pKd1J3bjRJQWhYdXR1RktVU1VJVk9ra2JnOFkiLCJ0eXAiOiJKV1QifQ.eyJpYXQiOjE3OTcxMzI4NjEsImpvYl9pZCI6ImUxMC0yMDI2MTIxM1QwMzE2MjJaLWMxYWUiLCJyZWNlaXB0X3NoYTI1NiI6ImRiOGQyYWRjNGQzN2U5ZjViOWMxNWQ1NWViMGI5NDBjZjI3ZTYwYzkxMzMxZWUyNzVhZWNjYjMwM2I4ZTMzMDIiLCJydW5faWQiOiJlMTAtMjAyNjEyMTNUMDMxNjIyWi1jMWFlIn0.PCnALaAExpfz5ltCWhAl0v61UihR5HriU1kcYDt5c2Tw6GD8jQp_dEdLLNyGhF8-hGdptVNEKETCUqEUbwrLBg",
+    "kid": "iziDWhECKDWH-dWjJwRwn4IAhXutuFKUSUIVOkkbg8Y"
+  }
+}
