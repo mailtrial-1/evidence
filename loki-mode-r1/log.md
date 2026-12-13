@@ -40,3 +40,4 @@
 - 2026-12-13T05:01:18Z: Forgejo closed: user trial-loki-mode-r1 prohibit_login true, token loki-mode-r1 deleted (0 left), repo mailtrial/mailtrial-loki-mode-r1 and tag trial/loki-mode-r1 kept. Final tmux scrollback saved on the host (tmux-scrollback-final.txt, mode 600). VM shut down.
 - Claude session cost (assistant) from 2026-12-11T04:46Z to 2026-12-13T05:01:30Z: $18.10 (241 Opus 5.5 messages; output 177,978, cache read 53.7M, 1h cache write 474K tokens). Covers the candidate re-scan, loki-mode setup doc section 8, the smoke test and the whole trial. Next cut-off: this time.
 - Tracker rev 139: Trials row 11, Acceptance column K, Gates column K (new; Evidence moved to L, loki evidence in Notes rows 107-113). Acceptance 4, gates failed 5 (G1 G4 G6 G8 G10). H3 pending.
+- 2026-12-13T05:06:36Z: tester rotated the Cloudflare and Mailtrap API tokens (leak closed) and rated H3 Plain but usable in the tracker. Tracker Notes row 113 updated (rev 141). Trial closed.
